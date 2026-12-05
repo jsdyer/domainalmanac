@@ -78,6 +78,8 @@ class MarketTests(unittest.TestCase):
         for url in urls:
             path = site / url.split("/domainalmanac/", 1)[1] / "index.html"
             html = path.read_text()
+            icon = re.search(r'rel="icon" href="([^?"]+)', html)
+            self.assertEqual((path.parent / icon[1]).resolve(), site / "favicon.svg")
             self.assertEqual(html.count('rel="canonical"'), 1)
             self.assertIn(f'rel="canonical" href="{url}"', html)
         home = (site / "index.html").read_text()

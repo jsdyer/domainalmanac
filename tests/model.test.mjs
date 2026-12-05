@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalize, selection } from '../web/model.mjs';
+import { normalize, selection, chartRows } from '../web/model.mjs';
 const data = ['.ca', '.games', '.lol', '.art'].map((extension) => ({
   extension,
 }));
@@ -34,4 +34,15 @@ test('unknown extensions are not zero sales, duplicates are removed, windows val
   );
   assert.equal(s.values[2], '.unreported');
   assert.equal(normalize(' .GAMES '), '.games');
+});
+
+test('the price chart scales comparable values and keeps empty prices distinct from zero', () => {
+  const records = [[2, 60], [4, 240], [0, 0]].map(([sale_count, price_avg]) => ({
+    periods: { '1y': { sale_count, price_avg } },
+  }));
+  const prices = chartRows(records, '1y', 'price_avg');
+  assert.deepEqual(prices.map(r => r.width), [25, 100, 0]);
+  assert.equal(prices[2].value, null);
+  assert.equal(chartRows(records.slice(2), '1y', 'sale_count')[0].value, 0);
+  assert.equal(chartRows(records.slice(2), '1y', 'price_avg')[0].width, 0);
 });

@@ -41,3 +41,21 @@ export function selection(query, records, defaults) {
     .filter(Boolean);
   return { period, values, selected };
 }
+
+export const measures = {
+  sale_count: 'Sales',
+  price_sum: 'Total USD',
+  price_avg: 'Average USD',
+  price_max: 'Highest USD',
+};
+
+export function chartRows(records, period, metric) {
+  const rows = records.map(({ extension, slug, periods }) => {
+    const stats = periods[period];
+    const count = stats.sale_count;
+    const value = !count && ['price_avg', 'price_max'].includes(metric) ? null : stats[metric];
+    return { extension, slug, count, value };
+  });
+  const max = Math.max(0, ...rows.map(r => r.value ?? 0));
+  return rows.map(r => ({ ...r, width: max && r.value ? 100 * r.value / max : 0 }));
+}

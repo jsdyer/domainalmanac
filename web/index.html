@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Compare reported domain sale prices by extension · CoolCode</title>
     <meta name="description" content="{{DESCRIPTION}}" />
-    <link rel="icon" href="./favicon.svg" />
+    <meta name="theme-color" content="#28174c" />
+    <link rel="icon" href="./favicon.svg?v=2" />
     <link rel="stylesheet" href="./style.css" />
     <script type="module" src="./app.mjs"></script>
     {{VISIT_COUNTER}}
@@ -19,11 +20,10 @@
     </header>
     <main>
       <div class="intro">
-        <p class="eyebrow">Money &amp; markets</p>
+        <p class="eyebrow">NameBio · {{COUNT}} extension profiles</p>
         <h1>{{TITLE}}</h1>
         <p>
-          How often do domains with a particular ending sell, and for how much? Compare transactions reported to
-          NameBio. Prices are in US dollars.
+          Compare reported sales for up to three domain endings. All prices are in US dollars.
         </p>
       </div>
       <section class="bench" id="compare">
@@ -31,6 +31,8 @@
           <h2>Compare extensions</h2>
           <span class="stamp">Checked <time datetime="{{CHECKED_AT}}">{{CHECKED_AT}}</time></span>
         </div>
+        <p id="feedback" role="status" class="feedback"></p>
+        <div class="comparison">
         <form id="controls" hidden>
           <div class="inputs">
             <label
@@ -51,8 +53,16 @@
             ><label>Time window<select id="period"></select></label>
           </div>
           <button type="submit">Compare sales</button><datalist id="extensions"></datalist>
+
         </form>
-        <p id="feedback" role="status" class="feedback"></p>
+        <section id="board" hidden aria-labelledby="board-title">
+          <h3 id="board-title">Reported sales</h3>
+          <div id="metrics" role="group" aria-label="Chart measure"></div>
+          <div id="bars" aria-live="polite"></div>
+          <p class="scale">Each bar starts at zero. The largest selected value fills its row.
+            Open a bar for the matching period in the extension record.</p>
+        </section>
+        </div>
         <p id="table-context">{{DEFAULT_PERIOD}} · reported aftermarket transactions</p>
         <div class="table-wrap" tabindex="0" aria-label="Extension sale counts and prices">
           <table>
@@ -71,9 +81,8 @@
           </table>
         </div>
         <p class="small">
-          The bars compare reported sale counts within this table. Open an extension to see its other time
-          windows. An em dash means there were no recorded sales in that window.
-          <a href="./records/">Browse all {{COUNT}} extension profiles</a>.
+          Open an extension to see its other time windows. An em dash means there were no recorded sales in that window.
+          <a href="./records/">Browse all {{COUNT}} extension profiles</a> · <a href="https://api.namebio.com/tldstats-download">NameBio source CSV</a>.
         </p>
         <noscript><p>Choose an extension profile for its full table of results.</p></noscript>
       </section>

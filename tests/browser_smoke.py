@@ -47,7 +47,14 @@ def main():
                     page.locator("#tld").input_value() == ".com"
                     and page.locator("#period").input_value() == "3m"
                 )
-                page.get_by_role("link", name=".com", exact=True).click()
+                page.get_by_role("button", name="Average USD").press("Enter")
+                assert "measure=price_avg" in page.url
+                page.reload()
+                page.locator("#bars a").first.wait_for()
+                assert page.get_by_role("button", name="Average USD").get_attribute("aria-pressed") == "true"
+                assert page.locator("#bars b").first.inner_text() == page.locator("#results tr").first.locator("td").nth(2).inner_text()
+                page.locator("#bars a").first.click()
+                assert page.locator("tr:target").get_attribute("id") == "period-3m"
                 assert page.locator("h1").text_content() == ".com domain sales"
                 page.get_by_role("link", name="Compare .com with another extension").click()
                 page.locator("#controls").wait_for()
@@ -58,8 +65,14 @@ def main():
                 page.goto(url)
                 page.locator("#controls").wait_for()
                 page.screenshot(path=str(screenshots / "desktop.png"))
-                page.set_viewport_size({"width": 360, "height": 780})
+                page.set_viewport_size({"width": 320, "height": 780})
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.get_by_role("button", name="Highest USD").click()
+                page.locator("#bars a").first.click()
+                assert page.locator("tr:target").get_attribute("id") == "period-1y"
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.go_back()
+                page.locator("#controls").wait_for()
                 page.screenshot(path=str(screenshots / "mobile.png"))
                 off = browser.new_context(java_script_enabled=False, viewport={"width": 360, "height": 780})
                 static = off.new_page()

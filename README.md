@@ -1,7 +1,7 @@
 # Domain Market Almanac
 
 <!-- coolcode:guide -->
-Compare the past year for .ca, .games and .lol, then open an extension for its longer record. Read the number of reported transactions beside the dollar average. A single sale can move a small sample considerably.
+Compare the past year for .ca, .games and .lol, then switch from sales counts to average or highest prices. Open any bar to see the corresponding period highlighted in the extension record. Read the number of reported transactions beside the dollar average. A single sale can move a small sample considerably.
 <!-- /coolcode:guide -->
 
 [Open the comparison](https://coolcode.ca/domainalmanac/) · [Browse extension records](https://coolcode.ca/domainalmanac/records/)
@@ -10,7 +10,7 @@ Compare the past year for .ca, .games and .lol, then open an extension for its l
 
 The app reads the public [NameBio TLDStats documentation](https://api.namebio.com/docs/) and takes one daily copy of the [publisher’s complete aggregate CSV](https://api.namebio.com/tldstats-download). Each extension with at least one all-time recorded transaction receives a static profile. The CSV includes compound suffixes as well as top-level domains. The publisher splits some statistics for .bot across two spellings that differ by a trailing space. The importer normalises the spelling, keeps each populated window once and rejects overlapping populated windows. Amounts and totals are in USD. All-time retail and wholesale have separate source categories. The rolling windows combine reported sales and overlap one another. Private, unreported transactions are outside the sample. A zero count is meaningful, but a price average or highest price from zero sales is undefined. Prices charged for registration or renewal and unsold asking prices are different measures.
 
-The comparison accepts any published extension, including IDNs. Its query parameters are `tld`, `compare`, `also` and `period`. Each profile includes a complete window table, source links and links to neighbouring extensions by all-time sample size. The site also links to a separate documented transaction, the $30 million cash sale of Voice.com detailed in [MicroStrategy’s SEC filing](https://www.sec.gov/Archives/edgar/data/1050446/000156459019026999/R19.htm), and to [CIRA’s Canadian registry report](https://www.cira.ca/en/resources/documents/about/fiscal-year-26-annual-report-to-members/). Registry portfolio counts describe registrations under management. They do not give a count of aftermarket transactions.
+The comparison accepts any published extension, including IDNs. Its query parameters are `tld`, `compare`, `also` `period` and `measure`. The chart scales all selected extensions from zero to their largest value for the chosen measure and period. Each profile includes a complete window table, source links and links to neighbouring extensions by all-time sample size. The site also links to a separate documented transaction, the $30 million cash sale of Voice.com detailed in [MicroStrategy’s SEC filing](https://www.sec.gov/Archives/edgar/data/1050446/000156459019026999/R19.htm), and to [CIRA’s Canadian registry report](https://www.cira.ca/en/resources/documents/about/fiscal-year-26-annual-report-to-members/). Registry portfolio counts describe registrations under management. They do not give a count of aftermarket transactions.
 
 ## Source and refresh
 

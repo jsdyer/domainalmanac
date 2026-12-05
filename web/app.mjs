@@ -1,4 +1,4 @@
-import { windows, number, dollars, normalize, selection } from './model.mjs';
+import { windows, number, dollars, normalize, selection, measures, chartRows } from './model.mjs';
 const $ = (id) => document.getElementById(id);
 const names = ['tld', 'compare-input', 'also'];
 const params = ['tld', 'compare', 'also'];
@@ -19,8 +19,49 @@ async function start() {
   $('period').replaceChildren(
     ...Object.entries(windows).map(([id, label]) => new Option(label, id)),
   );
+  let current, metric;
+  function drawBoard() {
+    const {period, selected} = current;
+    $('board').hidden = !selected.length;
+    $('board-title').textContent = measures[metric] + ' · ' + windows[period].toLowerCase();
+    for (const button of $('metrics').children)
+      button.setAttribute('aria-pressed', String(button.value === metric));
+    const bars = chartRows(selected, period, metric).map(r => {
+      const link = cell('a', '');
+      link.href = './records/' + r.slug + '/#period-' + period;
+      link.className = 'bar';
+      const label = cell('strong', r.extension);
+      const count = metric === 'sale_count' ? '' : number(r.count) + (r.count === 1 ? ' sale' : ' sales');
+      const amount = r.value === null ? 'No sales' :
+        metric === 'sale_count' ? number(r.value) : dollars(r.value);
+      const track = cell('span', '');
+      track.className = 'track';
+      track.setAttribute('aria-hidden', 'true');
+      track.style.setProperty('--width', r.width + '%');
+      link.append(label, cell('small', count), cell('b', amount), track);
+      return link;
+    });
+    $('bars').replaceChildren(...bars);
+  }
+  for (const [id, label] of Object.entries(measures)) {
+    const button = cell('button', label);
+    button.type = 'button';
+    button.value = id;
+    button.onclick = () => {
+      metric = id;
+      const url = new URL(location.href);
+      url.searchParams.set('measure', metric);
+      history.replaceState(null, '', url);
+      drawBoard();
+    };
+    $('metrics').append(button);
+  }
   function render(q) {
     const state = selection(q, edition.records, edition.presets);
+    current = state;
+    const requested = new URLSearchParams(q).get('measure');
+    metric = Object.hasOwn(measures, requested) ? requested : 'sale_count';
+    drawBoard();
     names.forEach((id, i) => {
       $(id).value = state.values[i] === '.' ? '' : state.values[i];
     });
@@ -69,6 +110,7 @@ async function start() {
     const q = new URLSearchParams();
     names.forEach((id, i) => q.set(params[i], normalize($(id).value).slice(1)));
     q.set('period', $('period').value);
+    q.set('measure', metric);
     history.pushState(null, '', location.pathname + '?' + q);
     render(q);
   });

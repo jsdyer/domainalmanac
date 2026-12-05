@@ -28,7 +28,7 @@ def stat_cells(stats, highest_count=None):
 def frame(route, title, summary, body):
     root = "../../" if route else "../"
     url = BASE + "records/" + route
-    return f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(summary, quote=True)}"><title>{escape(title)} · Domain Market Almanac</title><link rel="canonical" href="{url}"><link rel="icon" href="{root}favicon.svg"><link rel="stylesheet" href="{root}style.css"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body class="profile" data-tool="domainalmanac"><header class="mast"><nav><a href="{root}">Domain Market Almanac</a><a href="{root}records/">Extension directory</a></nav></header><main>{body}</main><footer>Reported sales statistics courtesy of <a href="https://namebio.com/">NameBio</a>. <a href="{root}#sources">Methods and sources</a> · <a href="https://coolcode.ca/">CoolCode.ca</a></footer></body></html>'''
+    return f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(summary, quote=True)}"><title>{escape(title)} · Domain Market Almanac</title><link rel="canonical" href="{url}"><meta name="theme-color" content="#28174c"><link rel="icon" href="{root}favicon.svg?v=2"><link rel="stylesheet" href="{root}style.css"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body class="profile" data-tool="domainalmanac"><header class="mast"><nav><a href="{root}">Domain Market Almanac</a><a href="{root}records/">Extension directory</a></nav></header><main>{body}</main><footer>Reported sales statistics courtesy of <a href="https://namebio.com/">NameBio</a>. <a href="{root}#sources">Methods and sources</a> · <a href="https://coolcode.ca/">CoolCode.ca</a></footer></body></html>'''
 
 
 def describe(record):
@@ -71,7 +71,7 @@ def write_records(stage, edition):
             }
         )
         period_rows = "".join(
-            f'<tr><th scope="row">{escape(windows[p])}</th>{stat_cells(r["periods"][p])}</tr>'
+            f'<tr id="period-{p}"><th scope="row">{escape(windows[p])}</th>{stat_cells(r["periods"][p])}</tr>'
             for p in ORDER
         )
         body = f'''<nav class="trail" aria-label="Breadcrumb"><a href="../">Extension directory</a></nav><h1>{name} domain sales</h1><p class="lede">{escape(summary)} Figures are in US dollars. Source checked <time datetime="{date}">{date}</time>.</p><a class="action" href="../../?{escape(query, quote=True)}">Compare {name} with another extension</a>
