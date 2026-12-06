@@ -20,6 +20,8 @@ The offline build reads the last validated `data/market.json`. An unsuccessful d
 
 ## Expand or customize
 
+The [registrar fee calculator](https://coolcode.ca/domainalmanac/registrar-fees/) compares dated Verisign wholesale schedules and an ICANN FY27 budget assumption. It runs locally and does not send the inputs. Keep these examples independent of the daily aftermarket feed. Before the March 2027 .net change and each July ICANN budget rollover, check the linked filings, accreditation guidance and budget. Preserve previous periods in `web/registrar-fees/model.mjs`, add the matching option, explanation and review date in `index.html`, then update examples and tests. Only advance the review reminder in `.github/workflows/refresh.yml` after checking the sources. Its separate job flags an overdue review without blocking resale updates. Run the build and tests below plus `python tests/browser_smoke.py` before publishing.
+
 ```sh
 python collectors/namebio.py
 python -m unittest discover -s tests -v

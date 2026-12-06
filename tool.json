@@ -3,7 +3,7 @@
   "title": "Domain Market Almanac",
   "description": "Compare reported domain resale counts, prices and dollar volume by extension and time window.",
   "category": "money",
-  "tags": ["domain names", "aftermarket", "reported sales", "TLDs", "Canada"],
+  "tags": ["domain names", "aftermarket", "reported sales", "TLDs", "Canada", "registrar fees", "ICANN", "Verisign"],
   "icon": "chart-candlestick",
   "url": "/domainalmanac/",
   "source": "https://github.com/jsdyer/domainalmanac",
@@ -11,8 +11,8 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "NameBio publishes aggregated reported domain aftermarket sales in US dollars for each extension.",
-    "cadence": "Daily"
+    "detail": "NameBio publishes aggregated reported domain aftermarket sales in US dollars for each extension. A separate calculator uses dated Verisign and ICANN fees.",
+    "cadence": "Daily resale data, manually reviewed fee scenarios"
   },
   "result_directory": { "title": "Reported domain sales by extension", "path": "records/" }
 }

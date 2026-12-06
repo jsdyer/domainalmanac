@@ -34,3 +34,14 @@ jobs:
             git push origin HEAD:main
           fi
           gh workflow run pages.yml --ref main
+  fee-review:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Flag the next manual registrar fee review
+        run: |
+          if [[ "$(date -u +%F)" > "2027-02-28" ]]; then
+            echo "::error::Review the Verisign price change and ICANN budget, then set the next review date. See README."
+            exit 1
+          fi

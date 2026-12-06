@@ -73,7 +73,7 @@ def write_records(stage, edition):
     date = edition["checked_at"]
     ordered = sorted(rows, key=lambda r: (r["periods"]["all"]["sale_count"], r["extension"]))
     directory = defaultdict(list)
-    urls = [BASE + "records/"]
+    urls = [BASE + "records/", BASE + "registrar-fees/"]
     for i, r in enumerate(ordered):
         ext = r["extension"]
         name = escape(ext)
@@ -101,7 +101,13 @@ def write_records(stage, edition):
             f'<tr id="period-{p}"><th scope="row">{escape(windows[p])}</th>{stat_cells(r["periods"][p])}</tr>'
             for p in ORDER
         )
+        fees = (
+            f'<p>What does a registrar pay to renew a {name}? '
+            f'<a href="../../registrar-fees/?extension={ext[1:]}">Compare registry and ICANN fees</a>.</p>'
+            if ext in (".com", ".net") else ""
+        )
         body = f'''<nav class="trail" aria-label="Breadcrumb"><a href="../">Extension directory</a></nav><h1>{name} domain sales</h1><p class="lede">{escape(summary)}</p><a class="action" href="../../?{escape(query, quote=True)}">Compare {name} with another extension</a>
+{fees}
 {largest_sale(r["periods"])}
 <section><h2>Reported sales by time window</h2><div class="table-wrap" tabindex="0" aria-label="{name} sales breakdown"><table><thead><tr><th scope="col">Window</th><th scope="col">Sales</th><th scope="col">Total USD</th><th scope="col">Average USD</th><th scope="col">Highest USD</th></tr></thead><tbody>{period_rows}</tbody></table></div><p class="small">Rolling windows overlap. An em dash means the window had zero recorded sales. The retail and wholesale categories are published only for the all-time period.</p></section>
 <section><h2>Explore similar-sized samples</h2><p>These extensions sit next to {name} in order of all-time recorded sales. Compare how their reported prices and recent activity differ.</p><ul>{others}</ul></section><section><h2>Source and scope</h2><p>These figures come from NameBio’s public TLDStats and cover reported aftermarket transactions. The dataset supplies counts and USD aggregates. It does not identify which names sold in a particular window. Individual asking prices and registration fees are separate measures. <a href="{escape(edition["source_url"], quote=True)}">Read NameBio’s definitions</a> · <a href="{escape(edition["download_url"], quote=True)}">Open the publisher’s extension data</a>.</p></section>'''
@@ -123,7 +129,7 @@ def write_records(stage, edition):
     jumps = " ".join(f'<a href="#group-{letter}">{letter}</a>' for letter in sorted(directory))
     summary = f"Explore {len(rows):,} domain extensions with at least one sale reported to NameBio. Each profile includes rolling windows and all-time retail and wholesale statistics."
     body = (
-        f'<div class="intro"><h1>Domain extension directory</h1><p>{summary}</p><p>Counts in this directory are all-time. Source checked {date}.</p></div><nav class="subnav" aria-label="Jump to letter">{jumps}</nav>'
+        f'<div class="intro"><h1>Domain extension directory</h1><p>{summary}</p><p>Counts in this directory are all-time. Source checked {date}.</p><p><a href="../registrar-fees/">Compare .com and .net registration costs</a></p></div><nav class="subnav" aria-label="Jump to letter">{jumps}</nav>'
         + "".join(sections)
     )
     (dest / "index.html").write_text(

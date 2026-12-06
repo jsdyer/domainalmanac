@@ -29,6 +29,21 @@ def main():
         try:
             with sync_playwright() as pw:
                 browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
+                for width in (320, 1200):
+                    fees = browser.new_page(viewport={"width": width, "height": 800})
+                    fees.goto(url + "registrar-fees/?extension=net")
+                    fees.wait_for_selector("#results")
+                    assert fees.locator("#registryBar").bounding_box()["height"] > 10
+                    assert "$111,100.00" in fees.inner_text("#summary")
+                    fees.select_option("[name=period]", "mar")
+                    fees.click('[data-count="1000000"]')
+                    assert "$1,090,000.00" in fees.inner_text("#difference")
+                    fees.select_option("[name=accreditation]", "new")
+                    assert fees.inner_text("#fixed") == "$7,500.00"
+                    assert fees.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    fees.fill("[name=count]", "0")
+                    assert fees.is_hidden("#results")
+                    fees.close()
                 page = browser.new_page(viewport={"width": 1150, "height": 820})
                 errors = []
                 page.on("pageerror", lambda e: errors.append(str(e)))

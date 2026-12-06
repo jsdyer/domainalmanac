@@ -74,7 +74,10 @@ class MarketTests(unittest.TestCase):
         site = ROOT / "dist"
         data = json.loads((site / "data/market.json").read_text())
         urls = [e.text for e in ET.parse(site / "sitemap.xml").findall(".//{*}loc")]
-        self.assertEqual(len(set(urls)), len(data["records"]) + 1)
+        self.assertEqual(len(set(urls)), len(data["records"]) + 2)
+        self.assertIn("https://coolcode.ca/domainalmanac/registrar-fees/", urls)
+        for ext in ("com", "net"):
+            self.assertIn("registrar-fees/?extension=" + ext, (site / f"records/tld-{ext}/index.html").read_text())
         for url in urls:
             path = site / url.split("/domainalmanac/", 1)[1] / "index.html"
             html = path.read_text()

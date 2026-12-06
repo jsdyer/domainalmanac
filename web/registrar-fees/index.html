@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What do registrars pay for .com and .net? Wholesale domain fees</title>
+<meta name="description" content="See what a registrar pays Verisign and ICANN for .com and .net names. Compare wholesale price changes, accreditation costs and an example retail renewal in US dollars.">
+<link rel="canonical" href="https://coolcode.ca/domainalmanac/registrar-fees/">
+<link rel="icon" href="../favicon.svg?v=2">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="./fees.css">
+<script type="module" src="./app.mjs"></script>
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head>
+<body data-tool="domainalmanac">
+<header class="mast"><nav><a href="https://coolcode.ca/">CoolCode.ca</a><a href="../">Domain Market Almanac</a></nav></header>
+<main>
+<div class="intro">
+<p class="eyebrow">Domain registration · US dollars</p>
+<h1>What does a registrar pay for a .com or .net domain?</h1>
+<p>On 1 November 2026, Verisign’s one-year wholesale price was <strong>$10.97 for .com</strong> and <strong>$10.91 for .net</strong>. Add the $0.20 transaction fee modelled in ICANN’s FY27 budget and a .com comes to $11.17 before other costs.</p>
+<p>Try a million renewals. A 71-cent increase in the .com price adds $710,000 at that scale.</p>
+<p class="small">Free, with no account or ads. The figures you enter stay in this tab.</p>
+</div>
+<div class="desk">
+<form>
+<h2>Run a registrar</h2>
+<label>Extension<select name="extension"><option value="com">.com</option><option value="net">.net</option></select></label>
+<label>Wholesale price date<select name="period"><option value="oct">October 2026</option><option value="nov" selected>November 2026</option><option value="mar">March 2027 · announced</option></select></label>
+<label>One-year registrations or renewals<input name="count" type="number" min="1" max="100000000" required value="10000"></label>
+<div class="picks" role="group" aria-label="Example volumes">
+<button type="button" data-count="1">1</button><button type="button" data-count="10000">10,000</button><button type="button" data-count="1000000">1 million</button>
+</div>
+<label>Example customer price per name (USD)<input name="retail" type="number" min="0" max="10000" step=".01" required value="15.00"></label>
+<label>Accreditation costs to allocate<select name="accreditation"><option value="none">Leave fixed fees out</option><option value="annual">Annual fee · $4,000</option><option value="new">First year · $7,500</option></select></label>
+<p>Include any customer transaction charge in the price. Leave out taxes. Selecting fixed fees assigns the entire amount to this batch.</p>
+<a id="jump" href="#heading">See fee breakdown ↓</a>
+</form>
+<section class="bill" aria-labelledby="heading">
+<h2 id="heading">Where the money goes</h2>
+<p id="summary" role="status"></p>
+<noscript>The interactive comparison needs JavaScript. At November rates, 10,000 .com renewals cost $109,700 wholesale plus $2,000 in modelled transaction fees.</noscript>
+<div id="results" hidden>
+<div class="split" aria-hidden="true"><span id="registryBar"></span><span id="transactionBar"></span><span id="fixedBar"></span></div>
+<dl>
+<div><dt>Verisign · <span id="unit"></span> each</dt><dd id="registry"></dd></div>
+<div><dt>ICANN · $0.20 each</dt><dd id="transaction"></dd></div>
+<div><dt>Fixed fees included</dt><dd id="fixed"></dd></div>
+</dl>
+<p id="difference"></p>
+<dl class="balance">
+<div><dt>Customer payments</dt><dd id="sales"></dd></div>
+<div><dt>After selected fees</dt><dd id="remainder"></dd></div>
+</dl>
+<p>The balance can be negative. A positive balance still has to cover variable accreditation fees, payment processing, support and other costs. Discounts and registry incentives can also change the result.</p>
+</div>
+</section>
+</div>
+<article>
+<h2>Why can .net overtake .com?</h2>
+<p>The two extensions have different price schedules. On 1 November 2026 the .com price rose from $10.26 to $10.97. Verisign announced a .net increase from $10.91 to $12.00 for 1 March 2027. The March scenario holds .com and the ICANN assumption steady. These are dated comparisons.</p>
+<h2>Does it cost $70,000 to become a registrar?</h2>
+<p>ICANN treats access to $70,000 of liquid working capital as sufficient evidence of funding for an initial applicant. A smaller amount can qualify with supporting evidence. The money stays available to run the business. The actual application fee is $3,500 and is non-refundable even if the applicant withdraws. Approval adds $4,000 a year, plus variable fees.</p>
+<h2>Why count domain years?</h2>
+<p>The transaction model counts each annual increment that qualifies after applicable grace periods. A qualifying three-year registration contributes three increments. Here every name lasts one year. The $0.20 is the FY27 budget assumption. The calculator counts it once even when a registrar shows it separately at checkout.</p>
+<h2>Who gets the money when a name resells?</h2>
+<p>An existing owner can sell the rights to a name at a negotiated price. That sale is separate from the recurring registry fee. NameBio’s “wholesale” resale category describes aftermarket trades. It has a different meaning from Verisign’s wholesale registration price here.</p>
+<p>Compare reported <a href="../records/tld-com/">.com resales</a> and <a href="../records/tld-net/">.net resales</a> or <a href="../">explore other extensions</a>.</p>
+<h2>Sources and dates</h2>
+<p>Reviewed 6 December 2026. These fee examples receive separate manual reviews from the daily resale data.</p>
+<ul>
+<li><a href="https://www.sec.gov/Archives/edgar/data/1014473/000101447326000039/vrsn-20260930.htm">Verisign’s third-quarter 2026 filing</a> gives the registry prices and effective dates.</li>
+<li><a href="https://www.icann.org/en/system/files/files/adopted-icann-budget-fy2027-published-2026-en.pdf#page=39">ICANN’s FY27 budget, pages 39–41</a> describes registrar fees, including the separate variable component omitted here.</li>
+<li><a href="https://www.icann.org/en/contracted-parties/accredited-registrars/registrar-accreditation-agreement/registrar-accreditation-financial-considerations-25-02-2012-en">ICANN’s accreditation guidance</a> explains application costs and working capital.</li>
+</ul>
+</article>
+</main>
+</body>
+</html>

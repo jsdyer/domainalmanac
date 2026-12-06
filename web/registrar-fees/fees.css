@@ -1,0 +1,28 @@
+main { max-width:1080px; padding-bottom:3rem }
+.intro h1 { font-size:clamp(1.85rem,4vw,3rem) }
+.intro p { margin-top:.75rem }
+.desk { display:grid; grid-template-columns:1fr 1.2fr; gap:1rem; align-items:start }
+form,.bill { min-width:0; padding:clamp(1rem,3vw,1.7rem); border-radius:12px; background:white }
+form { border:1px solid var(--line) }
+label { margin-top:.8rem }
+.picks { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.5rem }
+button { min-height:44px; color:#41246d; background:#eee8fa; border:1px solid #9687b0 }
+button:hover { background:#e1d2fa }
+.bill { color:white; background:#261842; font-variant-numeric:tabular-nums; overflow-wrap:anywhere }
+.bill h2 { color:inherit }
+#summary { font-size:1.4rem; font-weight:700; color:#a2f5d5 }
+.split { display:flex; height:1.2rem; border-radius:.5rem; overflow:hidden }
+dl div { display:flex; justify-content:space-between; gap:.5rem; flex-wrap:wrap; margin:.7rem 0 }
+dd { margin:0; font-weight:700 }
+dl:not(.balance) dt::before { content:''; display:inline-block; width:.7rem; height:.7rem; margin-right:.5rem }
+#registryBar,dl div:first-child dt::before { background:#a2f5d5 }
+#transactionBar,dl div:nth-child(2) dt::before { background:#ffce79 }
+#fixedBar,dl div:nth-child(3) dt::before { background:#c6a5ff }
+.balance { border-top:1px solid #887ca4; padding-top:.5rem }
+article { max-width:74ch; line-height:1.6 }
+article h2 { margin-top:2rem }
+@media(max-width:730px) { .desk { grid-template-columns:minmax(0,1fr) } }
+#jump { display:none }
+@media(max-width:730px) {
+  #jump { display:block; position:sticky; bottom:.3rem; background:#261842; color:#a2f5d5; padding:.65rem; border-radius:.5rem; text-align:center; overflow-wrap:anywhere }
+}
