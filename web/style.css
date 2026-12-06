@@ -364,3 +364,8 @@ thead th { background:#ede8f5 }
   #controls,#metrics { display:none }
   #board { print-color-adjust:exact }
 }
+
+.largest-sale { max-width:47rem; margin:1.5rem 0; padding:1rem 1.25rem; border:1px solid var(--line); border-radius:.7rem; background:var(--panel) }
+.largest-sale h2 { margin-top:0 }
+.sale-share { height:1.15rem; border-radius:.3rem; overflow:hidden; background:#ded6ee }
+.sale-share span { display:block; height:100%; background:#62349a }

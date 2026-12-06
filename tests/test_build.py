@@ -90,3 +90,14 @@ class MarketTests(unittest.TestCase):
         self.assertEqual(
             json.loads((site / "data/status.json").read_text())["extensions"], len(data["records"])
         )
+
+class LargestSaleTests(unittest.TestCase):
+    def test_one_sale_and_fallback_without_a_recent_sale(self):
+        from records import largest_sale
+        one = dict(sale_count=1, price_sum=300, price_avg=300, price_max=300)
+        self.assertIn("Only one sale", largest_sale({"1y": one}))
+        all_time = dict(sale_count=3, price_sum=400, price_avg=133.33, price_max=300)
+        card = largest_sale({"1y": {"sale_count": 0}, "all": all_time})
+        self.assertIn("75.0%", card)
+        self.assertIn("averaging US$50", card)
+        self.assertIn("#period-all", card)

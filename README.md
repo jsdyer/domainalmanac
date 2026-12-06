@@ -29,3 +29,5 @@ python -m http.server 8000 --directory dist
 ```
 
 For an already downloaded authentic CSV, use `python collectors/namebio.py --csv FILE --as-of YYYY-MM-DD` with its actual capture date. The output path defaults to `data/market.json`. To change entry presets, edit `config/market.json`; every extension available in the capture remains selectable. The build workflow validates source, runs Chromium on the project subpath and preserves a deployable artifact. Successful main builds in the domainalmanac repository deploy the tested artifact to https://coolcode.ca/domainalmanac/ through GitHub Pages. PRs build and test locally retained data. The weekly schedule guard monitors only the two identified workflows and preserves manual disabling.
+
+Each extension profile shows the share of reported dollars accounted for by one highest-priced sale. Where other sales exist, it also calculates their mean from the remaining dollar total and count. Profiles with no trailing-year sale use the explicitly labelled all-time sample.
