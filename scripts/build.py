@@ -12,6 +12,40 @@ from search_metadata import add_search_metadata
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def highlights(records, checked):
+    cards = []
+    def link(names, window, metric, title, text):
+        href = (f'?tld={names[0]}&compare={names[1]}&also={names[2]}'
+                f'&period={window}&measure={metric}#board')
+        cards.append(f'<a href="{escape(href)}"><strong>{escape(title)} →</strong>{escape(text)}</a>')
+
+    def stats(ext, window):
+        return records.get(ext, {}).get("periods", {}).get(window, {})
+
+    ai, org = stats(".ai", "1y"), stats(".org", "1y")
+    if all(stats(ext, "1y").get("sale_count") for ext in (".ai", ".org", ".net")):
+        link(("ai", "org", "net"), "1y", "price_sum", "Which ending brought in more money?",
+             f'Past year · .ai had {ai["sale_count"]:,} sales worth ${ai["price_sum"]:,}. '
+             f'.org had {org["sale_count"]:,} worth ${org["price_sum"]:,}. Switch between Sales and Total USD.')
+    com = stats(".com", "1y")
+    if com.get("price_sum") and all(x in records for x in (".ai", ".io")):
+        share = 100 * com["price_max"] / com["price_sum"]
+        link(("com", "ai", "io"), "1y", "price_max", "How much can one sale move the total?",
+             f'Past year · The highest reported .com sale was ${com["price_max"]:,}. '
+             f'That one price accounts for {share:.1f}% of the reported .com total.')
+    ca = stats(".ca", "all")
+    if ca.get("sale_count") and all(x in records for x in (".de", ".co.uk")):
+        link(("ca", "de", "co.uk"), "all", "price_max", "How high has .ca gone?",
+             f'All years · NameBio lists {ca["sale_count"]:,} .ca sales. The highest was ${ca["price_max"]:,}. '
+             'Compare the Canadian, German and UK records.')
+    if not cards:
+        return ""
+    return (f'<section class="highlights" id="highlights"><h2>Sales worth a closer look</h2>'
+            f'<p>NameBio figures checked {escape(checked)}. All amounts are US dollars. Private sales can be missing.</p>'
+            f'<div class="highlight-grid">{"".join(cards)}</div>'
+            '<p>The extension totals do not identify the buyer, seller or domain. A high sale can pull the average up.</p></section>')
+
+
 def build(root=ROOT):
     edition = json.loads((root / "data/market.json").read_text(encoding="utf-8"))
     defaults = json.loads((root / "config/market.json").read_text())
@@ -54,7 +88,10 @@ def build(root=ROOT):
             default_rows.append(
                 f'<tr><th scope="row"><a href="./records/{r["slug"]}/">{escape(ext)}</a></th>{stat_cells(r["periods"][period], highest)}</tr>'
             )
+        picks = highlights(records, edition["checked_at"])
         replacements = {
+            "HIGHLIGHTS": picks,
+            "JUMP": '<a href="#highlights">See standout sales ↓</a>' if picks else "",
             "TITLE": escape(tool["title"]),
             "DESCRIPTION": escape(tool["description"], quote=True),
             "CHECKED_AT": edition["checked_at"],

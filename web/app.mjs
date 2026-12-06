@@ -117,6 +117,8 @@ async function start() {
   window.addEventListener('popstate', () => render(location.search));
   render(location.search);
   $('controls').hidden = false;
+  if (location.hash === '#board') $('board').scrollIntoView();
+  if (location.hash === '#highlights') $('highlights')?.scrollIntoView();
 }
 start().catch(() => {
   $('feedback').textContent =
