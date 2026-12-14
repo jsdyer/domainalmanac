@@ -1,4 +1,4 @@
-import { windows, number, dollars, normalize, selection, measures, chartRows } from './model.mjs';
+import { withoutHighest, comparisonLeaders, windows, number, dollars, normalize, selection, measures, chartRows } from './model.mjs';
 const $ = (id) => document.getElementById(id);
 const names = ['tld', 'compare-input', 'also'];
 const params = ['tld', 'compare', 'also'];
@@ -56,6 +56,45 @@ async function start() {
     };
     $('metrics').append(button);
   }
+  function showImpact({selected,period}) {
+    const rows=selected.map(r=>({...r,impact:withoutHighest(r.periods[period])}));
+    $('outlier').hidden=!rows.length;
+    $('outlier-window').textContent=windows[period]+' · NameBio figures checked '+edition.checked_at+' · USD';
+    $('leaders').textContent=comparisonLeaders(rows);
+    const high=Math.max(0,...rows.map(r=>r.impact?.average||0));
+    $('impacts').replaceChildren(...rows.map(row=>{
+      const card=cell('article','');
+      const title=cell('a',row.extension+' · '+number(row.periods[period].sale_count)+(row.periods[period].sale_count===1?' sale':' sales'));
+      title.href='./records/'+row.slug+'/#period-'+period;
+      card.append(title);
+      if(!row.impact){
+        card.append(cell('p',row.periods[period].sale_count?'No reliable comparison from these totals.':'No recorded sales for this period.'));
+        return card;
+      }
+      const {n,average,total,high:top,rest,share}=row.impact;
+      for(const [title,price] of [['All sales',average],['Without highest',rest]]){
+        if(price===null) continue;
+        const label=cell('div',title);
+        label.append(cell('b',dollars(price)));
+        const bar=cell('div','');bar.className='impact-bar';
+        bar.style.setProperty('--fill',100*price/high+'%');
+        card.append(label,bar);
+      }
+      if(rest===null) card.append(cell('p','Only one sale. Removing it leaves no average.'));
+      else {
+        const portion=share*100;
+        card.append(cell('p','A '+dollars(top)+' sale supplied '+(portion<.1?'less than 0.1':portion.toFixed(1))+'% of the total.'));
+        const detail=cell('details','');
+        detail.append(cell('summary','Check the math'),cell('p','('+dollars(total)+' − '+dollars(top)+') ÷ '+number(n-1)+' = '+dollars(rest)+' per sale.'));
+        card.append(detail);
+      }
+      return card;
+    }));
+    const q=new URLSearchParams({extensions:rows.map(r=>r.extension).join(','),period});
+    $('sales-handoff').href='https://coolcode.ca/domainsales/?'+q+'#extensions';
+    const [tld='',compare='',also='']=rows.map(r=>r.extension);
+    $('impact-link').href='?'+new URLSearchParams({tld,compare,also,period,measure:'price_avg'})+'#outlier';
+  }
   function render(q) {
     const state = selection(q, edition.records, edition.presets);
     current = state;
@@ -104,6 +143,7 @@ async function start() {
       return tr;
     });
     $('results').replaceChildren(...rows);
+    showImpact(state);
   }
   $('controls').addEventListener('submit', (e) => {
     e.preventDefault();
@@ -117,6 +157,7 @@ async function start() {
   window.addEventListener('popstate', () => render(location.search));
   render(location.search);
   $('controls').hidden = false;
+  if (location.hash === '#outlier') $('outlier').scrollIntoView();
   if (location.hash === '#board') $('board').scrollIntoView();
   if (location.hash === '#highlights') $('highlights')?.scrollIntoView();
 }

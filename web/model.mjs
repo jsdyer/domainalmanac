@@ -59,3 +59,24 @@ export function chartRows(records, period, metric) {
   const max = Math.max(0, ...rows.map(r => r.value ?? 0));
   return rows.map(r => ({ ...r, width: max && r.value ? 100 * r.value / max : 0 }));
 }
+
+// Use the reported total. Multiplying a rounded average by n loses precision.
+export function withoutHighest({sale_count:n, price_sum:total, price_max:high}) {
+  if (!Number.isSafeInteger(n) || n<1 || !Number.isFinite(total) || !Number.isFinite(high) ||
+      total<=0 || high<0 || high>total || high*n+0.01<total) return null;
+  return {n, high, total, average:total/n, share:high/total,
+          rest:n===1 ? null : (total-high)/(n-1)};
+}
+
+export function comparisonLeaders(rows) {
+  const eligible=rows.filter(r=>r.impact && r.impact.rest!==null);
+  if (eligible.length<2) return '';
+  function leader(field) {
+    const cents=eligible.map(r=>Math.round(r.impact[field]*100));
+    const best=Math.max(...cents);
+    return eligible.filter((r,i)=>cents[i]===best).map(r=>r.extension).join(' and ');
+  }
+  const first=leader('average'),last=leader('rest');
+  return 'Highest average with all sales · '+first+'. Without one top sale each · '+last+
+    '. Only extensions with two or more usable sales are ranked.';
+}

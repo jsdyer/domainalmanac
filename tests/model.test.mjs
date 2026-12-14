@@ -46,3 +46,16 @@ test('the price chart scales comparable values and keeps empty prices distinct f
   assert.equal(chartRows(records.slice(2), '1y', 'sale_count')[0].value, 0);
   assert.equal(chartRows(records.slice(2), '1y', 'price_avg')[0].width, 0);
 });
+
+import {withoutHighest,comparisonLeaders} from '../web/model.mjs';
+test('one high removed from totals, excluding unsupported and single-sale ranks',()=>{
+  const stats=(sale_count,price_sum,price_max)=>withoutHighest({sale_count,price_sum,price_max});
+  assert.equal(stats(3,205,100).rest,52.5);
+  assert.equal(stats(1,50,50).rest,null);
+  assert.equal(stats(0,0,0),null);
+  assert.equal(stats(2,5,21),null);
+  assert.equal(stats(2,25,10),null);
+  const rows=[{extension:'.a',impact:stats(2,500,490)},{extension:'.b',impact:stats(2,400,200)},{extension:'.c',impact:stats(1,5000,5000)}];
+  assert.match(comparisonLeaders(rows),/all sales · .a.*each · .b/);
+  assert.equal(comparisonLeaders(rows.slice(1)),'');
+});

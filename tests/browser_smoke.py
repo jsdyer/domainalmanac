@@ -47,6 +47,13 @@ def main():
                 page = browser.new_page(viewport={"width": 1150, "height": 820})
                 errors = []
                 page.on("pageerror", lambda e: errors.append(str(e)))
+                page.goto(url+"?tld=com&compare=ca&also=&period=3m#outlier")
+                page.locator("#impacts article").first.wait_for()
+                assert page.locator("#impacts article").count()==2
+                assert page.locator("#sales-handoff").get_attribute("href").endswith("?extensions=.com%2C.ca&period=3m#extensions")
+                page.locator("#impacts summary").first.click()
+                assert "÷" in page.locator("#impacts").inner_text()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 page.goto(url)
                 page.locator("#controls").wait_for()
                 assert page.locator("#results tr").count() == 3

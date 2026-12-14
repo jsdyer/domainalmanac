@@ -379,3 +379,14 @@ thead th { background:#ede8f5 }
 .highlight-grid a strong {display:block;margin-bottom:.3rem;text-decoration:underline;text-underline-offset:.17em;font-size:1.05rem}
 .highlight-grid a:is(:hover,:focus-visible) {outline:2px solid var(--card-edge,#286598);outline-offset:1px}
 .highlights{--card-wash:#fff4dc;--card-edge:#9a5c16;--card-ink:#352817}
+
+#outlier{display:block;scroll-margin-top:1rem}
+#outlier[hidden]{display:none}
+#impacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+#impacts article{padding:1rem;background:var(--panel);border:1px solid var(--line);border-radius:.6rem;min-width:0;overflow-wrap:anywhere}
+#impacts article>a{display:block;font-weight:bold;font-size:1.12rem;margin-bottom:1rem}
+#impacts div{display:flex;justify-content:space-between;gap:.3rem;flex-wrap:wrap}
+#impacts .impact-bar{height:.64rem;background:linear-gradient(to right,var(--forest) var(--fill),#dce6de 0);margin:.3rem 0 .85rem}
+#impacts .impact-bar:last-of-type{background:linear-gradient(to right,#a96116 var(--fill),#dce6de 0)}
+#impacts summary{cursor:pointer;color:var(--forest);font-weight:650}
+#leaders{font-weight:600}

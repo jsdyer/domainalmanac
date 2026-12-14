@@ -1,10 +1,16 @@
 # Domain Market Almanac
 
 <!-- coolcode:guide -->
+Try .com against .ca over the past year. Set aside one top sale in each extension to see whether the highest average changes. Check the counts and math, then carry the extensions and time window into Domain Sales to compare its separately dated snapshot.
+
 Compare the past year for .ca, .games and .lol, then switch from sales counts to average or highest prices. Open any bar to see the corresponding period highlighted in the extension record. Read the number of reported transactions beside the dollar average. A single sale can move a small sample considerably.
 <!-- /coolcode:guide -->
 
 [Open the comparison](https://coolcode.ca/domainalmanac/) · [Browse extension records](https://coolcode.ca/domainalmanac/records/)
+
+## Sensitivity to the largest sale
+
+[Open the two-extension comparison](https://coolcode.ca/domainalmanac/?tld=com&compare=ca&also=&period=1y&measure=price_avg#outlier). Each row subtracts the published high once from the reported USD total and divides by one fewer sale. Rankings use averages rounded to cents among extensions with at least two valid sales. A single transaction leaves no comparison. A tie at the high removes exactly one. The source supplies aggregates and cannot identify which transaction was removed. Both tools use NameBio and can update on different dates.
 
 ## What is measured
 
