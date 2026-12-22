@@ -92,7 +92,7 @@ def build(root=ROOT):
         replacements = {
             "HIGHLIGHTS": picks,
             "JUMP": '<a href="#highlights">See standout sales ↓</a>' if picks else "",
-            "TITLE": escape(tool["title"]),
+            "TITLE": escape(tool["title"]).replace(" Almanac"," <em>Almanac</em>"),
             "DESCRIPTION": escape(tool["description"], quote=True),
             "CHECKED_AT": edition["checked_at"],
             "COUNT": f"{len(rows):,}",

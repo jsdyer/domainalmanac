@@ -1,0 +1,26 @@
+@font-face{font-family:"DM Sans";src:url(fonts/DMSans_400Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/DMSans_700Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(fonts/display.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root {
+  --display:"Source Serif 4",Georgia,serif;--body:"DM Sans",system-ui,sans-serif;
+  --ink:#0d1931;--soft:#4c6078;--forest:#0d1931;--paper:#f5f7fb;--panel:white;
+  --teal:#00685e;--gold:#ffcb73;--line:#cfd9e5;--cc-ink:#0d1931;
+  background:var(--paper);color:var(--ink);font:16px/1.5 var(--body)
+}
+* {box-sizing:border-box}
+body {font-family:var(--body);margin:0}
+h1,h2,h3 {font-family:var(--display);letter-spacing:-.036em;line-height:1.13;font-weight:650}
+input,button,select {font:inherit;color:inherit}
+button,select,summary {cursor:pointer}
+button:disabled {opacity:.58;cursor:default}
+a {color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover {text-decoration-thickness:2px}
+:where(body) :is(a,button,input,summary,select):focus-visible {outline:3px solid #ce6a19;outline-offset:3px}
+[hidden] {display:none!important}
+.skip {position:fixed;z-index:10;left:1rem;top:-8rem}
+.skip:focus {top:1rem;padding:.65rem 1rem;background:white}
+header.mast {background:var(--ink);color:white}
+header.mast nav {max-width:75rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;min-height:3.2rem;margin:auto}
+header.mast nav a {color:inherit;text-decoration:none;font-size:.9rem;font-weight:700}
+header.mast nav a:hover {color:var(--gold)}
+header.mast nav div {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem}

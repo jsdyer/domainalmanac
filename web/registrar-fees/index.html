@@ -3,69 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0d1931">
 <title>What do registrars pay for .com and .net? Wholesale domain fees</title>
 <meta name="description" content="See what a registrar pays Verisign and ICANN for .com and .net names. Compare wholesale price changes, accreditation costs and an example retail renewal in US dollars.">
 <link rel="canonical" href="https://coolcode.ca/domainalmanac/registrar-fees/">
 <link rel="icon" href="../favicon.svg?v=2">
 <link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="./fees.css">
-<script type="module" src="./app.mjs"></script>
+<link rel="stylesheet" href="../folio.css?v=1">
+<link rel="stylesheet" href="./fees.css?v=2">
+<script type="module" src="./app.mjs?v=2"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 </head>
-<body data-tool="domainalmanac">
-<header class="mast"><nav><a href="https://coolcode.ca/">CoolCode.ca</a><a href="../">Domain Market Almanac</a></nav></header>
+<body class="fee-page" data-tool="domainalmanac" data-no-coolcode-discovery>
+<a class="fee-skip" href="#calculator">Skip to calculator</a>
+<header class="mast"><nav aria-label="Domain Market Almanac">
+<a href="../">Domain Market Almanac</a>
+<div><a href="../records/">Extensions</a><a href="#schedule">Fee schedule</a><a href="#fee-sources">Sources</a></div>
+</nav></header>
 <main>
-<div class="intro">
-<p class="eyebrow">Domain registration · US dollars</p>
-<h1>What does a registrar pay for a .com or .net domain?</h1>
-<p>On 1 November 2026, Verisign’s one-year wholesale price was <strong>$10.97 for .com</strong> and <strong>$10.91 for .net</strong>. Add the $0.20 transaction fee modelled in ICANN’s FY27 budget and a .com comes to $11.17 before other costs.</p>
-<p>Try a million renewals. A 71-cent increase in the .com price adds $710,000 at that scale.</p>
-<p class="small">Free, with no account or ads. The figures you enter stay in this tab.</p>
+<div class="fee-head">
+<p class="kicker">Registration &amp; renewal · USD</p>
+<h1>What does a registrar pay?</h1>
+<p>Compare .com and .net renewal costs and see where the customer’s payment goes.</p>
+<small data-coolcode-commitments>No account or ads · Your entries stay in this tab · <a href="/about/#our-commitments">How CoolCode works</a></small>
 </div>
+
 <div class="desk">
-<form>
-<h2>Run a registrar</h2>
-<label>Extension<select name="extension"><option value="com">.com</option><option value="net">.net</option></select></label>
-<label>Wholesale price date<select name="period"><option value="oct">October 2026</option><option value="nov" selected>November 2026</option><option value="mar">March 2027 · announced</option></select></label>
-<label>One-year registrations or renewals<input name="count" type="number" min="1" max="100000000" required value="10000"></label>
-<div class="picks" role="group" aria-label="Example volumes">
-<button type="button" data-count="1">1</button><button type="button" data-count="10000">10,000</button><button type="button" data-count="1000000">1 million</button>
+<form id="calculator" autocomplete="off" aria-labelledby="inputs-title" hidden>
+<div class="row">
+  <h2 id="inputs-title">Your scenario</h2>
+  <button type="reset" class="quiet">Reset</button>
 </div>
-<label>Example customer price per name (USD)<input name="retail" type="number" min="0" max="10000" step=".01" required value="15.00"></label>
-<label>Accreditation costs to allocate<select name="accreditation"><option value="none">Leave fixed fees out</option><option value="annual">Annual fee · $4,000</option><option value="new">First year · $7,500</option></select></label>
-<p>Include any customer transaction charge in the price. Leave out taxes. Selecting fixed fees assigns the entire amount to this batch.</p>
 <a id="jump" href="#heading">See fee breakdown ↓</a>
+<div class="pair">
+  <label>Extension<select name="extension"><option value="com">.com</option><option value="net">.net</option></select></label>
+  <label>Wholesale rate<select name="period">
+    <option value="oct">October 2026</option>
+    <option value="nov" selected>November 2026</option>
+    <option value="mar">March 2027 · announced</option>
+  </select></label>
+</div>
+<label>One-year registrations or renewals<input name="count" type="number" inputmode="numeric" min="1" max="100000000" required value="10000"></label>
+<div id="picks" role="group" aria-label="Example volumes"></div>
+<label>Customer price per name (USD)
+  <span class="price"><span aria-hidden="true">$</span><input name="retail" type="number" inputmode="decimal" min="0" max="10000" step=".01" required value="15.00" aria-describedby="price-note"></span>
+</label>
+<p id="price-note" class="note">Include any transaction charge. Leave out taxes.</p>
+<label>Accreditation costs
+  <select name="accreditation" aria-describedby="fixed-note">
+    <option value="none">Leave fixed fees out</option>
+    <option value="annual">Annual fee · $4,000</option>
+    <option value="new">First year · $7,500</option>
+  </select>
+</label>
+<p id="fixed-note" class="note">The entire fixed fee goes to this batch.</p>
+<p id="input-error" role="alert" hidden></p>
 </form>
 <section class="bill" aria-labelledby="heading">
-<h2 id="heading">Where the money goes</h2>
-<p id="summary" role="status"></p>
-<noscript>The interactive comparison needs JavaScript. At November rates, 10,000 .com renewals cost $109,700 wholesale plus $2,000 in modelled transaction fees.</noscript>
+<div class="row"><h2 id="heading" tabindex="-1">Where the money goes</h2><span class="currency">USD</span></div>
+<p id="summary" role="status" aria-atomic="true"></p>
+<noscript><p>In November 2026, 10,000 .com renewals cost $109,700 wholesale plus $2,000 in modelled transaction fees. This works out to $11.17 per name before other costs.</p><p>Enable JavaScript to enter different prices and volumes, or <a href="#schedule">read the fee schedule</a>.</p></noscript>
 <div id="results" hidden>
 <div class="split" aria-hidden="true"><span id="registryBar"></span><span id="transactionBar"></span><span id="fixedBar"></span></div>
-<dl>
-<div><dt>Verisign · <span id="unit"></span> each</dt><dd id="registry"></dd></div>
-<div><dt>ICANN · $0.20 each</dt><dd id="transaction"></dd></div>
-<div><dt>Fixed fees included</dt><dd id="fixed"></dd></div>
+<dl class="lines">
+  <div><dt>Verisign · <span id="unit"></span> each</dt><dd id="registry"></dd></div>
+  <div><dt>ICANN · $0.20 each</dt><dd id="transaction"></dd></div>
+  <div><dt>Fixed fees included</dt><dd id="fixed"></dd></div>
 </dl>
-<p id="difference"></p>
 <dl class="balance">
-<div><dt>Customer payments</dt><dd id="sales"></dd></div>
-<div><dt>After selected fees</dt><dd id="remainder"></dd></div>
+  <div><dt>Customer payments</dt><dd id="sales"></dd></div>
+  <div><dt>After selected fees</dt><dd id="remainder"></dd></div>
 </dl>
-<p>The balance can be negative. A positive balance still has to cover variable accreditation fees, payment processing, support and other costs. Discounts and registry incentives can also change the result.</p>
+<p class="note">A positive balance still has to cover variable accreditation fees, payment processing, support and other costs. Discounts and registry incentives can change the result.</p>
+<button type="button" id="download"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download breakdown CSV</button>
+<a class="back" href="#calculator">Edit inputs ↑</a>
 </div>
 </section>
 </div>
-<article>
-<h2>Why can .net overtake .com?</h2>
-<p>The two extensions have different price schedules. On 1 November 2026 the .com price rose from $10.26 to $10.97. Verisign announced a .net increase from $10.91 to $12.00 for 1 March 2027. The March scenario holds .com and the ICANN assumption steady. These are dated comparisons.</p>
-<h2>Does it cost $70,000 to become a registrar?</h2>
-<p>ICANN treats access to $70,000 of liquid working capital as sufficient evidence of funding for an initial applicant. A smaller amount can qualify with supporting evidence. The money stays available to run the business. The actual application fee is $3,500 and is non-refundable even if the applicant withdraws. Approval adds $4,000 a year, plus variable fees.</p>
-<h2>Why count domain years?</h2>
-<p>The transaction model counts each annual increment that qualifies after applicable grace periods. A qualifying three-year registration contributes three increments. Here every name lasts one year. The $0.20 is the FY27 budget assumption. The calculator counts it once even when a registrar shows it separately at checkout.</p>
-<h2>Who gets the money when a name resells?</h2>
-<p>An existing owner can sell the rights to a name at a negotiated price. That sale is separate from the recurring registry fee. NameBio’s “wholesale” resale category describes aftermarket trades. It has a different meaning from Verisign’s wholesale registration price here.</p>
+
+<section id="schedule" aria-labelledby="rates-title">
+<div class="rate-intro">
+  <p class="kicker">Verisign · USD per name</p>
+  <h2 id="rates-title">When does .net cost more?</h2>
+  <p>On 1 November 2026 the .com price rose from $10.26 to $10.97. Verisign announced a .net increase from $10.91 to $12.00 for 1 March 2027. The March example holds .com and the $0.20 ICANN assumption steady.</p>
+  <p>At a million .com renewals, that 71-cent increase adds $710,000 to the registry bill.</p>
+  <p class="note">Registry prices exclude ICANN and accreditation fees. <span id="instruction" hidden>Select a price to recalculate above.</span></p>
+</div>
+<div class="rates">
+  <table aria-label="One year of wholesale registration in US dollars per name">
+    <thead><tr><th scope="col">Rate date</th><th scope="col">.com</th><th scope="col">.net</th></tr></thead>
+    <tbody>
+      <tr data-period="oct"><th scope="row">Oct 2026</th><td>$10.26</td><td>$10.91</td></tr>
+      <tr data-period="nov"><th scope="row">Nov 2026</th><td>$10.97</td><td>$10.91</td></tr>
+      <tr data-period="mar"><th scope="row">Mar 2027 <small>Announced</small></th><td>$10.97</td><td>$12.00</td></tr>
+    </tbody>
+  </table>
+</div>
+<div id="contrast" hidden>
+  <div>
+    <h3 id="batch"></h3>
+    <p id="alternative"></p>
+    <p id="difference"></p>
+  </div>
+  <button type="button" id="switch"></button>
+</div>
+</section>
+
+<section class="notes">
+<div>
+<h2>Reading the bill</h2>
+<details>
+  <summary>Does it cost $70,000 to become a registrar?</summary>
+  <p>ICANN treats access to $70,000 of liquid working capital as sufficient evidence of funding for an initial applicant. A smaller amount can qualify with supporting evidence. The money stays available to run the business.</p>
+  <p>The application fee is $3,500 and is non-refundable even if the applicant withdraws. Approval adds $4,000 a year, plus variable fees. This calculator allocates $7,500 for a successful first-year application when you select “First year”.</p>
+</details>
+<details>
+  <summary>Why count domain years?</summary>
+  <p>The transaction model counts each annual increment that qualifies after applicable grace periods. A qualifying three-year registration contributes three increments. Here every name lasts one year. The $0.20 is the FY27 budget assumption. The calculator counts it once even when a registrar shows it separately at checkout.</p>
+</details>
+<details>
+  <summary>Who gets the money when a name resells?</summary>
+  <p>An existing owner can sell the rights to a name at a negotiated price. That sale is separate from the recurring registry fee. NameBio’s “wholesale” resale category describes aftermarket trades. It has a different meaning from Verisign’s wholesale registration price here.</p>
+</details>
 <p>Compare reported <a href="../records/tld-com/">.com resales</a> and <a href="../records/tld-net/">.net resales</a> or <a href="../">explore other extensions</a>.</p>
+</div>
+<div id="fee-sources">
 <h2>Sources and dates</h2>
 <p>Reviewed 6 December 2026. These fee examples receive separate manual reviews from the daily resale data.</p>
 <ul>
@@ -73,7 +136,9 @@
 <li><a href="https://www.icann.org/en/system/files/files/adopted-icann-budget-fy2027-published-2026-en.pdf#page=39">ICANN’s FY27 budget, pages 39–41</a> describes registrar fees, including the separate variable component omitted here.</li>
 <li><a href="https://www.icann.org/en/contracted-parties/accredited-registrars/registrar-accreditation-agreement/registrar-accreditation-financial-considerations-25-02-2012-en">ICANN’s accreditation guidance</a> explains application costs and working capital.</li>
 </ul>
-</article>
+</div>
+</section>
 </main>
+<footer><a href="../">Domain Market Almanac</a> · <a href="https://coolcode.ca/">CoolCode.ca</a> · <a href="https://coolcode.ca/report/?tool=domainalmanac">Report an issue</a></footer>
 </body>
 </html>

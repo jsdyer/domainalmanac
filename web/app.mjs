@@ -1,12 +1,18 @@
+import {comparisonParams, examples, leaderboard, comparisonCsv, directoryURL} from './snapshot.mjs';
 import { withoutHighest, comparisonLeaders, windows, number, dollars, normalize, selection, measures, chartRows } from './model.mjs';
 const $ = (id) => document.getElementById(id);
 const names = ['tld', 'compare-input', 'also'];
-const params = ['tld', 'compare', 'also'];
+
 const cell = (tag, value) => {
   const e = document.createElement(tag);
   e.textContent = value;
   return e;
 };
+// Move the catalogue revision to the source notes, away from the file date.
+window.addEventListener('load',()=>{
+  const note=document.querySelector('.intro cc-notice');
+  if(note)$('sources').append(note);
+});
 async function start() {
   const response = await fetch('./data/market.json');
   if (!response.ok) throw Error('The comparison could not load.');
@@ -20,9 +26,76 @@ async function start() {
     ...Object.entries(windows).map(([id, label]) => new Option(label, id)),
   );
   let current, metric;
+  const {presets,records}=edition;
+  const exampleRows=examples(presets,records);
+  exampleRows.forEach((group,i)=>{
+    const b=cell('button',i===0?'Default':group.join('  '));
+    b.type='button';
+    b.title='Compare '+group.join(', ');
+    b.onclick=()=>{apply(group,i===0?presets.period:current.period,i===0?'sale_count':metric);revealBoard();};
+    $('examples').append(b);
+  });
+  function apply(values,period,measure){
+    const query=comparisonParams(values,period,measure);
+    if(query.toString()!==location.search.slice(1))history.pushState(null,'',location.pathname+'?'+query);
+    render(query);
+  }
+  function revealBoard(){
+    if(matchMedia('(max-width:820px)').matches && !$('feedback').textContent && current.selected.length)
+      $('board').scrollIntoView();
+  }
+  function listLeaders(period) {
+    const min=metric==='price_avg'?presets.averageMinimum||10:1;
+    const ranked=leaderboard(records,period,metric,min);
+    $('ranking').hidden=false;
+    $('all-ranked').href=directoryURL([],period,metric,min);
+    $('rank-scope').textContent=measures[metric]+' · '+windows[period].toLowerCase();
+    const list=$('ranked');list.replaceChildren();
+    for (const r of ranked.slice(0,presets.leaderRows||5)){
+      const item=cell('li',''),link=cell('a','');
+      link.href='./records/'+r.slug+'/#period-'+period;
+      link.append(cell('span',String(r.rank).padStart(2,'0')),cell('strong',r.extension),cell('b',metric==='sale_count'?number(r.value):dollars(r.value)));
+      item.append(link);
+      list.append(item);
+    }
+    $('basis').textContent=number(ranked.length)+' extensions with '+(min===1?'reported sales':'at least '+min+' sales')+'. '+(metric==='price_avg'?'Minimum applies to this list only.':'Ties share a rank.');
+  }
+  function updateActions() {
+    const extensions=current.selected.map(r=>r.extension);
+    const link=new URL(location.pathname,location.origin);
+    link.search=comparisonParams(extensions,current.period,metric);
+    link.hash='board';
+    $('permalink').href=link;
+    $('permalink').hidden=true;
+    $('copy').textContent='Copy link';
+    $('directory-pick').href=directoryURL(extensions,current.period,metric,0);
+    $('export').hidden=!extensions.length;
+    for (const [i,button] of [...$('examples').children].entries()){
+      button.setAttribute('aria-pressed',String(extensions.join(',')===exampleRows[i].join(',')));
+    }
+  }
+  $('copy').onclick=async()=>{
+    const url=$('permalink').href;
+    try{
+      await navigator.clipboard.writeText(url);
+      if(url===$('permalink').href)$('copy').textContent='Link copied ✓';
+    }catch{
+      $('permalink').hidden=false;
+      $('permalink').focus();
+    }
+  };
+  $('export').onclick=()=>{
+    const file=new Blob(['\uFEFF',comparisonCsv(current,edition.checked_at)],{type:'text/csv;charset=utf-8'});
+    const a=cell('a','');a.download='domain-sales-'+current.period+'-'+edition.checked_at+'.csv';
+    a.href=URL.createObjectURL(file);a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+  };
   function drawBoard() {
     const {period, selected} = current;
+    updateActions();
+    listLeaders(period);
     $('board').hidden = !selected.length;
+    $('figures').hidden = !selected.length;
     $('board-title').textContent = measures[metric] + ' · ' + windows[period].toLowerCase();
     for (const button of $('metrics').children)
       button.setAttribute('aria-pressed', String(button.value === metric));
@@ -39,6 +112,7 @@ async function start() {
       track.setAttribute('aria-hidden', 'true');
       track.style.setProperty('--width', r.width + '%');
       link.append(label, cell('small', count), cell('b', amount), track);
+      link.setAttribute('aria-label',r.extension+' · '+amount+' · '+measures[metric]+' · '+windows[period]+'. See extension record');
       return link;
     });
     $('bars').replaceChildren(...bars);
@@ -111,6 +185,10 @@ async function start() {
         [...new Set(unknown)].join(', ') +
         '. Choose a listed extension.'
       : '';
+    const requestedNames=state.values.filter(x=>x!=='.');
+    if(new Set(requestedNames).size<requestedNames.length)
+      $('feedback').append(' Repeated extensions appear once.');
+    if(!requestedNames.length)$('feedback').textContent='Enter an extension or choose an example.';
     $('table-context').textContent =
       windows[state.period] + ' · reported aftermarket transactions';
     const highest = Math.max(
@@ -147,21 +225,23 @@ async function start() {
   }
   $('controls').addEventListener('submit', (e) => {
     e.preventDefault();
-    const q = new URLSearchParams();
-    names.forEach((id, i) => q.set(params[i], normalize($(id).value).slice(1)));
-    q.set('period', $('period').value);
-    q.set('measure', metric);
-    history.pushState(null, '', location.pathname + '?' + q);
-    render(q);
+    apply(names.map(id=>$(id).value),$('period').value,metric);
+    revealBoard();
   });
+  $('period').onchange=()=>{
+    if(names.every((id,i)=>normalize($(id).value)===current.values[i]))
+      apply(current.values,$('period').value,metric);
+  };
+  for(const id of names)$(id).addEventListener('focus',()=>$(id).select());
   window.addEventListener('popstate', () => render(location.search));
   render(location.search);
   $('controls').hidden = false;
-  if (location.hash === '#outlier') $('outlier').scrollIntoView();
-  if (location.hash === '#board') $('board').scrollIntoView();
-  if (location.hash === '#highlights') $('highlights')?.scrollIntoView();
+  const target=location.hash.slice(1);
+  if(['compare','board','figures','ranking','outlier','highlights','sources'].includes(target))
+    $(target)?.scrollIntoView();
 }
-start().catch(() => {
+start().catch((error) => {
+  console.error(error);
   $('feedback').textContent =
     'The interactive comparison could not load. Open an extension profile below to read all the published figures.';
 });

@@ -5,64 +5,66 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Compare reported domain sale prices by extension · CoolCode</title>
     <meta name="description" content="{{DESCRIPTION}}" />
-    <meta name="theme-color" content="#28174c" />
+    <meta name="theme-color" content="#07182d" />
     <link rel="icon" href="./favicon.svg?v=2" />
-    <link rel="stylesheet" href="./style.css" />
-    <script type="module" src="./app.mjs"></script>
+    <meta name="referrer" content="no-referrer">
+    <link rel="preload" href="./exchange.webp" as="image">
+    <link rel="preload" href="./fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./folio.css?v=1">
+    <link rel="stylesheet" href="./market.css?v=1">
+    <script type="module" src="./app.mjs?v=folio"></script>
     {{VISIT_COUNTER}}
   </head>
-  <body data-tool="domainalmanac">
+  <body data-tool="domainalmanac" data-no-coolcode-discovery>
+    <a class="skip" href="#compare">Skip to comparison</a>
     <header class="mast">
-      <nav>
-        <a href="https://coolcode.ca/">CoolCode.ca</a>
-        <div><a href="./records/">Extension directory</a><a href="#sources">Sources</a></div>
+      <nav aria-label="Domain Market Almanac">
+        <a href="https://coolcode.ca/" class="home">CoolCode.ca</a>
+        <div><a href="#compare" aria-current="page">Compare sales</a><a href="./records/">Extension directory</a><a href="./registrar-fees/">Registrar fees</a><a href="#sources">Sources</a></div>
       </nav>
     </header>
     <main>
       <div class="intro">
-        <p class="eyebrow">NameBio · {{COUNT}} extension profiles</p>
+        <p class="eyebrow">NameBio &nbsp; / &nbsp; {{COUNT}} extensions</p>
         <h1>{{TITLE}}</h1>
-        <p>
-          Compare reported sales for up to three domain endings. All prices are in US dollars. {{JUMP}}
-        </p>
+        <p>Compare reported domain resale prices and see how much a single sale can change the average.</p>
+        <small data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small>
       </div>
-      <section class="bench" id="compare">
+      <section class="bench" id="compare" aria-labelledby="bench-title">
         <div class="section-head">
-          <h2>Compare extensions</h2>
-          <span class="stamp">Checked <time datetime="{{CHECKED_AT}}">{{CHECKED_AT}}</time></span>
+          <h2 id="bench-title">Compare extensions</h2>
+          <span class="stamp" data-coolcode-data-date>USD · Checked <time datetime="{{CHECKED_AT}}">{{CHECKED_AT}}</time></span>
         </div>
-        <p id="feedback" role="status" class="feedback"></p>
-        <div class="comparison">
         <form id="controls" hidden>
           <div class="inputs">
-            <label
-              >First extension<input
-                id="tld"
-                list="extensions"
-                autocomplete="off"
-                required
-                placeholder=".ca" /></label
-            ><label
-              >Compare with<input
-                id="compare-input"
-                list="extensions"
-                autocomplete="off"
-                placeholder=".games" /></label
-            ><label
-              >Third extension<input id="also" list="extensions" autocomplete="off" placeholder=".lol" /></label
-            ><label>Time window<select id="period"></select></label>
+            <label><span>First extension</span><span aria-hidden="true">First</span><input aria-label="First extension" type="text" inputmode="search" id="tld" list="extensions" autocapitalize="off" spellcheck="false" autocomplete="off" required placeholder=".ca"></label>
+            <label><span>Compare with</span><span aria-hidden="true">Second</span><input aria-label="Compare with" type="text" inputmode="search" id="compare-input" list="extensions" autocapitalize="off" spellcheck="false" autocomplete="off" placeholder="Optional"></label>
+            <label><span>Third extension</span><span aria-hidden="true">Third</span><input aria-label="Third extension" type="text" inputmode="search" id="also" list="extensions" autocapitalize="off" spellcheck="false" autocomplete="off" placeholder="Optional"></label>
+            <label>Time window<select id="period"></select></label>
+            <button type="submit">Compare sales <span aria-hidden="true">→</span></button>
+            <datalist id="extensions"></datalist>
           </div>
-          <button type="submit">Compare sales</button><datalist id="extensions"></datalist>
-
+          <div class="examples"><span>Try</span><div id="examples"></div><a id="directory-pick" href="./records/">Browse all {{COUNT}} ↗</a></div>
         </form>
+        <p id="feedback" role="status" class="feedback"></p>
+      </section>
+      <div class="spread">
         <section id="board" hidden aria-labelledby="board-title">
-          <h3 id="board-title">Reported sales</h3>
+          <div class="section-head"><h2 id="board-title">Reported sales</h2><button id="copy" class="plain">Copy link</button><a hidden id="permalink">Open link</a></div>
           <div id="metrics" role="group" aria-label="Chart measure"></div>
           <div id="bars" aria-live="polite"></div>
-          <p class="scale">Each bar starts at zero. The largest selected value fills its row.
-            Open a bar for the matching period in the extension record.</p>
+          <p class="scale">Each bar starts at zero. Select a bar to see the full extension record.</p>
+          <div class="actions"><a href="#outlier">Remove the highest sale ↓</a><a href="#figures">View exact figures ↓</a><a href="#compare">Edit extensions ↑</a></div>
         </section>
-        </div>
+        <section id="ranking" hidden aria-labelledby="rank-title">
+          <div class="section-head"><h2 id="rank-title">Market leaders</h2><a id="all-ranked" href="./records/">Full list ↗</a></div>
+          <p id="rank-scope"></p>
+          <ol id="ranked"></ol>
+          <p id="basis"></p>
+        </section>
+      </div>
+      <section id="figures" aria-labelledby="exact-title">
+        <div class="section-head"><h2 id="exact-title">Sales at a glance</h2><button id="export" class="plain" hidden>Download CSV</button></div>
         <p id="table-context">{{DEFAULT_PERIOD}} · reported aftermarket transactions</p>
         <div class="table-wrap" tabindex="0" aria-label="Extension sale counts and prices">
           <table>
@@ -92,7 +94,7 @@
         <p id="leaders" aria-live="polite"></p>
         <div id="impacts"></div>
         <p class="small">All bars start at zero and share a scale. Remove just one highest sale per extension, even for ties. The remaining average can still be skewed. These summaries cannot identify a particular transaction.</p>
-        <p><a id="impact-link">Link to this test</a> · <a href="?tld=com&amp;compare=ca&amp;also=&amp;period=1y&amp;measure=price_avg#outlier">Try .com and .ca</a></p>
+        <p class="actions"><a id="impact-link">Link to this test</a> · <a href="?tld=com&amp;compare=ca&amp;also=&amp;period=1y&amp;measure=price_avg#outlier">Try .com and .ca</a></p>
         <p><a id="sales-handoff">Take these extensions and this period into Domain Sales →</a> Compare the capture dates before comparing values. Its keyword search is separate.</p>
       </section>
       {{HIGHLIGHTS}}
@@ -113,12 +115,13 @@
           >.
         </p>
       </section>
-      <section>
+      <section class="wholesale">
         <h2>What does a registrar pay for a domain?</h2>
         <p>A 71-cent change adds $710,000 across a million renewals. <a href="./registrar-fees/">Try the .com and .net wholesale fee calculator</a> and see where the customer’s money goes.</p>
       </section>
       <section id="sources">
         <h2>How to read the figures</h2>
+        <p>Comparisons run in your browser. Submitted extensions, the time window and the chart measure appear in the address. Sharing or reloading a link sends those choices to CoolCode. Links use the latest available file. The CSV includes only the selected extensions and period.</p>
         <p>
           NameBio’s sample includes reported aftermarket transactions. Rolling windows overlap, so adding the
           month to the year would count sales twice. A few large sales can move an average, particularly when the

@@ -1,1 +1,13 @@
-{ "defaults": [".ca", ".games", ".lol"], "period": "1y" }
+{
+  "defaults": [".ca", ".games", ".lol"],
+  "period": "1y",
+  "directoryPageSize": 24,
+  "leaderRows": 5,
+  "averageMinimum": 10,
+  "examples": [
+    [".com", ".ai", ".io"],
+    [".org", ".net", ".co"],
+    [".ca", ".de", ".co.uk"],
+    [".app", ".dev", ".tech"]
+  ]
+}

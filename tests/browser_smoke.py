@@ -9,6 +9,9 @@ import shutil
 from tempfile import TemporaryDirectory
 from threading import Thread
 from playwright.sync_api import sync_playwright
+from registrar_browser import check_registrar
+from directory_browser import check_directory
+from market_browser import check_market
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -103,6 +106,9 @@ def main():
                 static.get_by_role("link", name=".ca", exact=True).click()
                 assert static.locator("h1").text_content() == ".ca domain sales"
                 assert static.locator("tbody tr").count() == 10
+                check_market(page, url)
+                check_directory(page, url)
+                check_registrar(page, url)
                 assert not errors, errors
                 browser.close()
         finally:

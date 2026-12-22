@@ -1,28 +1,189 @@
-main { max-width:1080px; padding-bottom:3rem }
-.intro h1 { font-size:clamp(1.85rem,4vw,3rem) }
-.intro p { margin-top:.75rem }
-.desk { display:grid; grid-template-columns:1fr 1.2fr; gap:1rem; align-items:start }
-form,.bill { min-width:0; padding:clamp(1rem,3vw,1.7rem); border-radius:12px; background:white }
-form { border:1px solid var(--line) }
-label { margin-top:.8rem }
-.picks { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.5rem }
-button { min-height:44px; color:#41246d; background:#eee8fa; border:1px solid #9687b0 }
-button:hover { background:#e1d2fa }
-.bill { color:white; background:#261842; font-variant-numeric:tabular-nums; overflow-wrap:anywhere }
-.bill h2 { color:inherit }
-#summary { font-size:1.4rem; font-weight:700; color:#a2f5d5 }
-.split { display:flex; height:1.2rem; border-radius:.5rem; overflow:hidden }
-dl div { display:flex; justify-content:space-between; gap:.5rem; flex-wrap:wrap; margin:.7rem 0 }
-dd { margin:0; font-weight:700 }
-dl:not(.balance) dt::before { content:''; display:inline-block; width:.7rem; height:.7rem; margin-right:.5rem }
-#registryBar,dl div:first-child dt::before { background:#a2f5d5 }
-#transactionBar,dl div:nth-child(2) dt::before { background:#ffce79 }
-#fixedBar,dl div:nth-child(3) dt::before { background:#c6a5ff }
-.balance { border-top:1px solid #887ca4; padding-top:.5rem }
-article { max-width:74ch; line-height:1.6 }
-article h2 { margin-top:2rem }
-@media(max-width:730px) { .desk { grid-template-columns:minmax(0,1fr) } }
-#jump { display:none }
-@media(max-width:730px) {
-  #jump { display:block; position:sticky; bottom:.3rem; background:#261842; color:#a2f5d5; padding:.65rem; border-radius:.5rem; text-align:center; overflow-wrap:anywhere }
+.fee-page {
+  --navy:#0d1931;
+  --teal:#00685e;
+  --muted:#4a5b72;
+  --rule:#ced9e4;
+  --gold:#ffcb73;
+  --registry:#6fe0c4;
+  --fixed:#a7b8ff;
+  --pad:clamp(1rem,2.5vw,1.7rem);
+  color:var(--navy);
+  background:#f5f7fb;
+  font-family:"DM Sans",system-ui,sans-serif;
+  line-height:1.5;
+}
+.fee-page [hidden] {display:none!important}
+.fee-page :is(main,footer,.mast nav) {
+  width:min(100% - clamp(1.4rem,6vw,5rem),70rem);
+  max-width:none;margin-inline:auto;padding-inline:0;
+}
+.fee-page .mast {background:var(--navy)}
+.fee-page .mast nav {min-height:3.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem}
+.fee-page .mast nav a {color:white;font-weight:700;font-size:.9rem}
+.fee-page .mast nav > a {color:var(--gold);font-size:1rem}
+.fee-page .mast nav div {display:flex;flex-wrap:wrap;gap:.4rem 1.3rem}
+.fee-page :is(main,footer) a {color:var(--teal);text-underline-offset:.2em}
+.fee-page :is(a,button,summary,input,select):focus-visible {outline:3px solid var(--teal);outline-offset:3px}
+.fee-page :is(.bill,.mast) :focus-visible {outline-color:var(--gold)}
+.fee-skip {position:absolute;top:-5rem;left:.5rem;padding:.65rem .8rem;background:white;color:var(--navy);z-index:10}
+.fee-skip:focus {top:.5rem}
+.fee-head {margin-block:clamp(1.1rem,3vw,2rem) 1.15rem}
+.fee-page .kicker {
+  margin:0;color:var(--teal);font-size:.75rem;
+  letter-spacing:.12em;text-transform:uppercase;font-weight:700;
+}
+.fee-page h1,.fee-page h2 {
+  font-family:var(--display,Georgia,serif);font-weight:600;letter-spacing:-.035em;
+  line-height:1.1;margin:0;
+}
+.fee-page h1 {font-size:clamp(2rem,5vw,3.7rem);margin:.42rem 0 .6rem;text-wrap:balance}
+.fee-page h2 {font-size:clamp(1.35rem,2.6vw,1.75rem)}
+.fee-head p:not(.kicker) {margin:.3rem 0 .5rem;max-width:76ch;font-size:1.04rem}
+.fee-head small,.fee-page .note {font-size:.85rem;color:var(--muted)}
+.fee-head small a,.fee-page footer a {white-space:nowrap}
+.desk,#schedule,.notes {
+  display:grid;grid-template-columns:minmax(0,.98fr) minmax(0,1.1fr);
+  gap:clamp(1rem,2.1vw,1.55rem);
+}
+#calculator,.bill,#schedule {
+  min-width:0;padding:var(--pad);border-radius:1.05rem;
+  background:#fff;border:1px solid var(--rule);
+}
+#calculator,.bill {display:flex;flex-direction:column}
+.fee-page .row,.bill dl div,#contrast {
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:.35rem .9rem;
+}
+#calculator .row {min-height:2.6rem}
+.fee-page :is(#heading,#calculator,#fee-sources,#schedule) {scroll-margin-top:1.2rem}
+#calculator .pair {display:grid;grid-template-columns:minmax(5.2rem,.65fr) minmax(0,1.45fr);gap:.8rem}
+#calculator label {
+  display:flex;flex-direction:column;min-width:0;
+  margin-top:1rem;gap:.3rem;font-weight:700;color:#263959;font-size:.88rem;
+}
+#calculator :is(input,select) {
+  color:var(--navy);background:#fbfcff;border:1px solid #acbfd5;border-radius:.5rem;
+  padding:.62rem .72rem;width:100%;height:2.9rem;font-weight:400;font-size:1rem;line-height:1.35;
+}
+#calculator [aria-invalid=true] {background:#fff7f5;border-color:#b85135}
+.fee-page button {
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  color:var(--teal);border:1px solid #adcac8;background:#f8fcfc;
+  font-size:.89rem;font-weight:700;padding:.55rem .85rem;min-height:2.5rem;
+  border-radius:.5rem;cursor:pointer;line-height:1.35;
+}
+.fee-page button:hover {background:#deefeb;border-color:var(--teal)}
+.fee-page button[aria-pressed=true],#switch {background:var(--teal);color:white;border-color:var(--teal)}
+#switch:hover {background:#004d46}
+#calculator .quiet {text-decoration:underline;text-underline-offset:.22em;background:none;border:0;padding:.5rem}
+#picks {display:flex;flex-wrap:wrap;gap:.42rem;margin-top:.52rem}
+#picks button {min-width:3rem;flex:1 0 auto;padding:.5rem .6rem}
+#calculator .price {display:block;position:relative}
+#calculator .price span {position:absolute;inset:.7rem auto auto .77rem;color:#55708a;font-size:1rem}
+#calculator .price input {padding-left:1.7rem}
+#calculator .note {margin:.4rem 0 0}
+#input-error {color:#9a3417;font-weight:700;margin:.85rem 0 0}
+#jump,.back {display:none}
+.fee-page .bill {
+  color:white;background:var(--navy);border-color:var(--navy);
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+}
+.fee-page .bill h2 {color:white}
+.bill .currency {font-weight:700;letter-spacing:.12em;font-size:.76rem;color:var(--gold)}
+.bill .row {padding-bottom:1rem;border-bottom:1px solid #42526a}
+#summary {display:grid;gap:.1rem;margin:1.1rem 0 0;color:#cfddf1;font-size:.94rem}
+#summary strong {
+  font-size:clamp(2rem,4.3vw,3.25rem);letter-spacing:-.045em;
+  color:var(--registry);line-height:1.25;
+}
+#summary strong.large {font-size:clamp(1.35rem,2.8vw,2.2rem)}
+#results {flex:1;line-height:1.4}
+.bill .split {display:flex;height:.9rem;border-radius:.25rem;overflow:hidden;margin:1.12rem 0 .9rem}
+.bill dl {margin:.7rem 0}
+.bill dl div {margin:.4rem 0;gap:0 .65rem}
+.bill dt {font-size:.9rem;color:#dbe7fc}
+.bill dd {margin:0 0 0 auto;font-weight:700}
+.bill .lines dt::before {content:'';display:inline-block;width:.65rem;height:.65rem;margin-right:.45rem;border-radius:.12rem}
+#registryBar,.bill .lines div:first-child dt::before {background:var(--registry)}
+#transactionBar,.bill .lines div:nth-child(2) dt::before {background:var(--gold)}
+#fixedBar,.bill .lines div:nth-child(3) dt::before {background:var(--fixed)}
+.bill .balance {padding-top:.48rem;border-top:1px solid #42526a}
+.bill .balance div:last-child :is(dt,dd) {color:var(--registry);font-size:1.08rem;font-weight:700}
+.bill .balance #remainder.negative {color:#ffc2a2}
+.bill .note {color:#bbcee6;line-height:1.45;margin:.8rem 0 1rem}
+#download {background:var(--gold);color:var(--navy);border-color:var(--gold)}
+#download:hover {background:#ffe0a8}
+.fee-page .bill a {color:var(--gold)}
+#schedule {margin:1.4rem 0 1.7rem;align-items:center}
+.rate-intro h2 {margin:.5rem 0 .65rem}
+.rate-intro p {margin:.6rem 0 0}
+.rates table {margin:0;width:100%;font-variant-numeric:tabular-nums;table-layout:fixed}
+.rates :is(th,td) {
+  font-size:.93rem;font-weight:700;padding:.45rem .38rem;
+  text-align:right;border:0;border-bottom:1px solid var(--rule);
+}
+.rates thead th {background:transparent;color:var(--muted);font-size:.86rem}
+.rates tbody tr:last-child > * {border:0}
+.rates tr th:first-child {text-align:left;width:39%;padding-left:0}
+.rates th small {display:block;font-weight:400;color:var(--muted)}
+.rates button {min-width:min(100%,6.2rem);padding:.56rem .7rem;font-variant-numeric:tabular-nums}
+#contrast {grid-column:1/-1;background:#eaf5f4;padding:1rem 1.12rem;gap:.8rem 1rem;border-radius:.7rem}
+#contrast>div {flex:1 1 23rem;min-width:0;overflow-wrap:anywhere}
+#contrast h3 {font:700 1rem/1.45 "DM Sans",system-ui,sans-serif;color:#004e46;margin:0;letter-spacing:0}
+#contrast p {font-size:.92rem;margin:.2rem 0 0}
+.notes {margin:1rem 0;gap:clamp(1rem,4vw,3rem)}
+.notes h2 {margin-bottom:.7rem}
+.notes p,.notes li {line-height:1.55;font-size:.94rem;color:#31445e}
+.notes p {margin:.7rem 0}
+.notes ul {padding-left:1.1rem}
+.notes li {margin-bottom:.7rem}
+.notes details {border-bottom:1px solid var(--rule)}
+.notes summary {cursor:pointer;padding:.85rem 0;color:var(--teal);font-weight:700}
+.fee-page footer {font-size:.9rem;margin-top:1rem}
+@media(max-width:960px) {
+  #calculator .pair {grid-template-columns:minmax(0,1fr)}
+  #picks button {flex-basis:42%}
+  .bill dl div {margin:.7rem 0}
+}
+@media(max-width:775px) {
+  .desk,#schedule,.notes {grid-template-columns:minmax(0,1fr)}
+  #calculator .pair {grid-template-columns:minmax(5.6rem,.72fr) minmax(0,1.6fr)}
+  #picks button {flex-basis:auto}
+  #jump {
+    background:var(--navy);color:var(--registry);
+    display:block;text-decoration:none;overflow-wrap:anywhere;margin-top:.9rem;
+    border-radius:.55rem;font-weight:700;text-align:center;padding:.7rem;
+  }
+  .back {display:inline-block;font-size:.9rem;margin:.6rem .6rem 0}
+  #summary strong {font-size:clamp(1.95rem,7.6vw,2.85rem)}
+  #summary strong.large {font-size:clamp(1.45rem,6.5vw,2rem)}
+  #schedule {margin-top:1rem}
+}
+@media(max-width:470px) {
+  .fee-page .mast nav {gap:.15rem}
+  .fee-page .mast nav div {gap:.8rem}
+  .fee-page .mast nav a {font-size:.825rem}
+  .fee-head p:not(.kicker) {font-size:.95rem}
+  .fee-head small {font-size:.78rem}
+  #calculator .pair {grid-template-columns:minmax(4.7rem,.78fr) minmax(0,1.6fr);gap:.45rem}
+  #calculator select {padding-inline:.35rem}
+  #picks button {padding:.4rem;font-size:.82rem;min-width:2.5rem}
+  .bill .balance div:last-child :is(dt,dd) {font-size:1rem}
+  .rates :is(th,td) {padding:.4rem .16rem;font-size:.84rem}
+  .rates button {min-width:100%;font-size:.85rem;padding:.56rem .2rem}
+  #contrast {padding:.8rem}
+}
+@media(max-width:365px) {
+  #picks button {flex-basis:40%}
+  #calculator .pair {grid-template-columns:minmax(0,1fr)}
+  .fee-page .bill h2 {font-size:1.25rem}
+  .fee-page .mast nav div {justify-content:space-between;gap:.2rem;width:100%}
+  .rates :is(th,td) {font-size:.78rem}
+  .rates thead th {letter-spacing:0}
+}
+@media print {
+  .fee-page .mast,#calculator,.fee-head small,.bill .split,#switch,#download,.back,#instruction,.notes,footer {display:none}
+  .desk {display:block}
+  .fee-page .bill {background:white;color:black;border:1px solid}
+  .fee-page .bill :is(h2, .currency,#summary,strong,dt,dd,.note) {color:black!important}
 }
