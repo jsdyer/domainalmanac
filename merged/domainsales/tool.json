@@ -1,0 +1,23 @@
+{
+  "id": "domainsales",
+  "title": "Domain Sales",
+  "description": "Compare reported domain sales by extension or keyword. See how much one big sale changes the average price.",
+  "category": "money",
+  "tags": [
+    "domains",
+    "NameBio",
+    "sales",
+    "Linux",
+    "domain prices",
+    "retail sales"
+  ],
+  "icon": "history",
+  "url": "/domainalmanac/domainsales/",
+  "source": "https://github.com/jsdyer/domainalmanac/tree/main/merged/domainsales",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "local",
+    "detail": "NameBio publishes aggregate domain sales by extension and retail sales by keyword."
+  }
+}

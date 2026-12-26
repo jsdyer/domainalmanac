@@ -21,6 +21,35 @@ class Quiet(SimpleHTTPRequestHandler):
         pass
 
 
+def check_retail(page, url):
+    page.set_viewport_size({"width": 360, "height": 840})
+    page.goto(url + "?tld=org&compare=ca&also=&period=3m")
+    page.locator("#controls").wait_for()
+    page.get_by_role("link", name="Retail keywords").click()
+    page.fill("#keyword", "LINUX")
+    page.get_by_role("button", name="Find retail sales").click()
+    entry = page.locator('#keyword-rows [data-position="start"]')
+    entry.wait_for()
+    assert 'linux' not in page.url
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.select_option("#period", "1m")
+    entry.click()
+    page.locator("#impact strong").first.wait_for()
+    assert page.url.startswith(url + "domainsales/?")
+    assert page.locator("#keyword").input_value() == "linux"
+    assert page.locator("#position").input_value() == "start"
+    assert page.locator("#extension-list").input_value() == ".org,.ca"
+    assert page.locator("#period").input_value() == "1m"
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.goto(url + "?tld=org&compare=ca&also=&period=3m")
+    page.locator("#edition-link").click()
+    page.locator("#extension-results.paired tbody tr").first.wait_for()
+    assert page.locator("#extension-results tbody tr").count() == 4
+    assert page.locator("#period").input_value() == "3m"
+    assert "Almanac" in page.locator("#extension-results").inner_text()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
 def main():
     screenshots = ROOT / "browser-checks"
     screenshots.mkdir(exist_ok=True)
@@ -106,6 +135,7 @@ def main():
                 static.get_by_role("link", name=".ca", exact=True).click()
                 assert static.locator("h1").text_content() == ".ca domain sales"
                 assert static.locator("tbody tr").count() == 10
+                check_retail(page, url)
                 check_market(page, url)
                 check_directory(page, url)
                 check_registrar(page, url)

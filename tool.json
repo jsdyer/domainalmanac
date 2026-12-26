@@ -1,9 +1,23 @@
 {
   "id": "domainalmanac",
   "title": "Domain Market Almanac",
-  "description": "Compare reported domain resale counts, prices and dollar volume by extension and time window.",
+  "description": "Compare reported domain sales by extension or keyword. Check retail prices, earlier figures and the impact of one high sale.",
   "category": "money",
-  "tags": ["domain names", "aftermarket", "reported sales", "TLDs", "Canada", "registrar fees", "ICANN", "Verisign"],
+  "tags": [
+    "domain names",
+    "aftermarket",
+    "reported sales",
+    "TLDs",
+    "Canada",
+    "registrar fees",
+    "ICANN",
+    "Verisign",
+    "Domain Sales",
+    "NameBio",
+    "retail keywords",
+    "domain prices",
+    "Linux"
+  ],
   "icon": "chart-candlestick",
   "url": "/domainalmanac/",
   "source": "https://github.com/jsdyer/domainalmanac",
@@ -11,8 +25,11 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "NameBio publishes aggregated reported domain aftermarket sales in US dollars for each extension. A separate calculator uses dated Verisign and ICANN fees.",
-    "cadence": "Daily resale data, manually reviewed fee scenarios"
+    "detail": "NameBio reports USD sales by extension and retail keyword. The keyword lookup and earlier extension figures share a separate dated capture. Fee scenarios use Verisign and ICANN figures.",
+    "cadence": "Daily extension totals, separately reviewed keywords and fees"
   },
-  "result_directory": { "title": "Reported domain sales by extension", "path": "records/" }
+  "result_directory": {
+    "title": "Reported domain sales by extension",
+    "path": "records/"
+  }
 }

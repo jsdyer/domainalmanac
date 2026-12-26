@@ -6,6 +6,8 @@ from pathlib import Path
 import re
 import shutil
 import tempfile
+import subprocess
+import sys
 from records import stat_cells, write_records
 from search_metadata import add_search_metadata
 
@@ -80,6 +82,12 @@ def build(root=ROOT):
         (stage / "data/status.json").write_text(
             json.dumps({"checked_at": edition["checked_at"], "extensions": len(rows)}) + "\n"
         )
+        # Build the fixed keyword edition separately. Never let a failed
+        # validation on either side replace a complete deployment.
+        sales = root / "merged/domainsales"
+        subprocess.run([sys.executable, "scripts/build.py"], cwd=sales, check=True)
+        shutil.copytree(sales / "dist", stage / "domainsales")
+        saved = json.loads((stage / "domainsales/data/index.json").read_text())
         write_records(stage, edition)
         default_rows = []
         highest = max(records[e]["periods"][period]["sale_count"] for e in defaults["defaults"])
@@ -95,6 +103,8 @@ def build(root=ROOT):
             "TITLE": escape(tool["title"]).replace(" Almanac"," <em>Almanac</em>"),
             "DESCRIPTION": escape(tool["description"], quote=True),
             "CHECKED_AT": edition["checked_at"],
+            "KEYWORDS": f"{saved['keywords']:,}",
+            "SAVED_AT": escape(saved["retrieved"]),
             "COUNT": f"{len(rows):,}",
             "DEFAULT_COMPARISON": "".join(default_rows),
             "DEFAULT_PERIOD": escape(edition["definitions"][period]),

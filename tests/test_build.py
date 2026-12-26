@@ -74,7 +74,19 @@ class MarketTests(unittest.TestCase):
         site = ROOT / "dist"
         data = json.loads((site / "data/market.json").read_text())
         urls = [e.text for e in ET.parse(site / "sitemap.xml").findall(".//{*}loc")]
-        self.assertEqual(len(set(urls)), len(data["records"]) + 2)
+        archive = site / "domainsales"
+        sales = "https://coolcode.ca/domainalmanac/domainsales/"
+        profiles = {e.text for e in ET.parse(archive / "sitemap.xml").findall(".//{*}loc")}
+        self.assertIn(sales + "records/linux/", profiles)
+        self.assertEqual({url for url in urls if url.startswith(sales)}, profiles | {sales})
+        self.assertEqual(len(urls), len(set(urls)))
+        self.assertEqual(len(urls), len(data["records"]) + 3 + len(profiles))
+        child = (archive / "index.html").read_text()
+        self.assertIn('data-tool-id="domainsales"', child)
+        self.assertEqual(child.count('/assets/tool-metrics.js'), 1)
+        self.assertIn("https://github.com/jsdyer/domainalmanac/tree/main/merged/domainsales", child)
+        for source in (ROOT / "merged/domainsales/web/data").rglob("*.json"):
+            self.assertEqual(source.read_bytes(), (archive / source.relative_to(ROOT / "merged/domainsales/web")).read_bytes())
         self.assertIn("https://coolcode.ca/domainalmanac/registrar-fees/", urls)
         for ext in ("com", "net"):
             self.assertIn("registrar-fees/?extension=" + ext, (site / f"records/tld-{ext}/index.html").read_text())
@@ -82,7 +94,15 @@ class MarketTests(unittest.TestCase):
             path = site / url.split("/domainalmanac/", 1)[1] / "index.html"
             html = path.read_text()
             icon = re.search(r'rel="icon" href="([^?"]+)', html)
-            self.assertEqual((path.parent / icon[1]).resolve(), site / "favicon.svg")
+            if url.startswith(sales):
+                self.assertEqual(html.count('/assets/tool-metrics.js'), 1)
+                self.assertIn('data-tool-id="domainsales"', html)
+                if icon[1].startswith('/'):
+                    self.assertEqual(icon[1], '/domainalmanac/domainsales/favicon.svg')
+                else:
+                    self.assertEqual((path.parent / icon[1]).resolve(), archive / "favicon.svg")
+            else:
+                self.assertEqual((path.parent / icon[1]).resolve(), site / "favicon.svg")
             self.assertEqual(html.count('rel="canonical"'), 1)
             self.assertIn(f'rel="canonical" href="{url}"', html)
         home = (site / "index.html").read_text()
@@ -92,6 +112,10 @@ class MarketTests(unittest.TestCase):
         self.assertNotIn("{{", home)
         self.assertIn("NameBio", home)
         self.assertIn("Voice.com", home)
+        index = json.loads((archive / "data/index.json").read_text())
+        self.assertIn(f"{index['keywords']:,} retail keywords", home)
+        self.assertIn(index["retrieved"], home)
+        self.assertEqual(home.count("/assets/tool-metrics.js"), 1)
         self.assertIn('rel="canonical" href="https://coolcode.ca/domainalmanac/"', home)
         self.assertEqual(
             json.loads((site / "data/status.json").read_text())["extensions"], len(data["records"])

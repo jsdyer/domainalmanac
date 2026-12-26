@@ -191,3 +191,15 @@ h1{word-spacing:.045em}
   .intro small{font-size:.705rem;text-wrap:balance}
   .intro small a{white-space:nowrap}
 }
+#retail{background:white;padding:var(--pad);border:1px solid var(--line);border-radius:1rem;scroll-margin-top:1rem}
+#retail p{margin-top:.75rem}
+#keyword-form:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:.55rem;margin-top:1rem;font-weight:700}
+#keyword-form :is(input,button){border-radius:.5rem;padding:.6rem .85rem;min-height:2.8rem;border:1px solid var(--line);min-width:0;max-width:100%}
+#keyword-form button{color:white;background:var(--teal)}
+#keyword-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.7rem}
+#keyword-rows>*{background:var(--paper);padding:.8rem;display:grid;border-radius:.5rem;color:var(--ink);text-decoration:none}
+#keyword-rows a strong{text-decoration:underline;color:var(--teal);text-underline-offset:.18em}
+#keyword-rows a:hover{background:#e7f5f2}
+#keyword-rows span{font-size:.92rem}
+#keyword-status:not(:empty){margin-bottom:.6rem}
+@media(max-width:515px){#keyword-form>*{width:100%}}

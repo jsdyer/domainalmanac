@@ -1,3 +1,4 @@
+import {updateSelection} from './retail.mjs';
 import {comparisonParams, examples, leaderboard, comparisonCsv, directoryURL} from './snapshot.mjs';
 import { withoutHighest, comparisonLeaders, windows, number, dollars, normalize, selection, measures, chartRows } from './model.mjs';
 const $ = (id) => document.getElementById(id);
@@ -164,8 +165,7 @@ async function start() {
       }
       return card;
     }));
-    const q=new URLSearchParams({extensions:rows.map(r=>r.extension).join(','),period});
-    $('sales-handoff').href='https://coolcode.ca/domainsales/?'+q+'#extensions';
+    updateSelection(rows.map(r=>r.extension), period);
     const [tld='',compare='',also='']=rows.map(r=>r.extension);
     $('impact-link').href='?'+new URLSearchParams({tld,compare,also,period,measure:'price_avg'})+'#outlier';
   }
@@ -237,7 +237,7 @@ async function start() {
   render(location.search);
   $('controls').hidden = false;
   const target=location.hash.slice(1);
-  if(['compare','board','figures','ranking','outlier','highlights','sources'].includes(target))
+  if(['compare','board','retail','figures','ranking','outlier','highlights','sources'].includes(target))
     $(target)?.scrollIntoView();
 }
 start().catch((error) => {

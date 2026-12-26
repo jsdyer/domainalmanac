@@ -1,7 +1,7 @@
 # Domain Market Almanac
 
 <!-- coolcode:guide -->
-Try .com against .ca over the past year. Set aside one top sale in each extension to see whether the highest average changes. Check the counts and math, then carry the extensions and time window into Domain Sales to compare its separately dated snapshot.
+Try .com against .ca over the past year. Set aside one top sale in each extension to see whether the highest average changes. Choose **Compare with** to match these extensions and the same time window across two dates. Under **Retail keywords**, enter “cloud” and choose a position to test the effect of the largest sale on the average.
 
 Compare the past year for .ca, .games and .lol, then switch from sales counts to average or highest prices. Open any bar to see the corresponding period highlighted in the extension record. Read the number of reported transactions beside the dollar average. A single sale can move a small sample considerably.
 <!-- /coolcode:guide -->
@@ -14,7 +14,15 @@ Search the [directory](https://coolcode.ca/domainalmanac/records/) by suffix, se
 
 ## Sensitivity to the largest sale
 
-[Open the two-extension comparison](https://coolcode.ca/domainalmanac/?tld=com&compare=ca&also=&period=1y&measure=price_avg#outlier). Each row subtracts the published high once from the reported USD total and divides by one fewer sale. Rankings use averages rounded to cents among extensions with at least two valid sales. A single transaction leaves no comparison. A tie at the high removes exactly one. The source supplies aggregates and cannot identify which transaction was removed. Both tools use NameBio and can update on different dates.
+[Open the two-extension comparison](https://coolcode.ca/domainalmanac/?tld=com&compare=ca&also=&period=1y&measure=price_avg#outlier). Each row subtracts the published high once from the reported USD total and divides by one fewer sale. Rankings use averages rounded to cents among extensions with at least two valid sales. A single transaction leaves no comparison. A tie at the high removes exactly one. The source supplies aggregates and cannot identify which transaction was removed. The extension and keyword captures use NameBio and retain their individual retrieval dates.
+
+## Retail keywords and saved editions
+
+[Search the retail edition](https://coolcode.ca/domainalmanac/#retail) · [Compare the saved and daily files](https://coolcode.ca/domainalmanac/domainsales/?extensions=.ca,.com&period=1y&paired=1#extensions) · [Try the Linux whole-name example](https://coolcode.ca/domainalmanac/domainsales/?keyword=linux&position=exact#retail)
+
+The retail panel and the saved Domain Sales page share one lookup module and a dated archive of NameBio retail sales of US$100 or more. A lookup requests a static file by first character. The input stays in the browser until someone opens a linked result. That address includes the word, its position, the selected extensions and the comparison period. Retail counts cover all extensions in the saved sample. The extension controls above the panel only affect the comparison carried into the saved page.
+
+The full [Domain Sales edition](merged/domainsales/README.md) was imported from [the preserved source](https://github.com/jsdyer/domainsales/tree/3afac0928ffde23eae54927fc6502c2e30df9653). Its independent date, data files, keyword profiles, links and tool ID remain available under `/domainalmanac/domainsales/`. The hub routes earlier `/domainsales/` links to this location. The same `extensions`, `period`, `keyword` and `position` parameters and anchors still work. Adding `paired=1` asks the comparison to fetch the latest local Almanac edition on load. The retail panel on the main page uses no additional pageview counter.
 
 ## What is measured
 
@@ -30,6 +38,8 @@ The offline build reads the last validated `data/market.json`. An unsuccessful d
 
 ## Expand or customize
 
+For the saved edition, use the [manual import and verification procedure](merged/domainsales/README.md#expand-or-customize) from `merged/domainsales/`. Keep the old snapshot in Git before any replacement. The daily collector only updates `data/market.json`. Run the commands below at repository root to validate and publish both surfaces together. Skip the collector when changing the interface. The main sitemap includes every saved keyword profile.
+
 Edit `config/market.json` to set `defaults` and `period`. Add up to three published suffixes per group in `examples`. Set the positive integer `leaderRows` for the number of leaders, `averageMinimum` for their minimum sample when sorting by average price, and `directoryPageSize` for each batch of search results. In `web/registrar-fees/settings.mjs`, add a whole-number volume from 1 to 100,000,000. Visitors can also enter a custom volume, compare .com with .net at the same volume and save the fee breakdown locally. For interface changes use the saved edition, skip the collector command, run the checks and build below, then run `python tests/browser_smoke.py` before publishing to main.
 
 The [registrar fee calculator](https://coolcode.ca/domainalmanac/registrar-fees/) compares dated Verisign wholesale schedules and an ICANN FY27 budget assumption. It runs locally and does not send the inputs. Keep these examples independent of the daily aftermarket feed. Before the March 2027 .net change and each July ICANN budget rollover, check the linked filings, accreditation guidance and budget. Preserve previous periods in `web/registrar-fees/model.mjs`, add the matching option, explanation and review date in `index.html`, then update examples and tests. Only advance the review reminder in `.github/workflows/refresh.yml` after checking the sources. Its separate job flags an overdue review without blocking resale updates. Run the build and tests below plus `python tests/browser_smoke.py` before publishing.
@@ -38,7 +48,10 @@ The [registrar fee calculator](https://coolcode.ca/domainalmanac/registrar-fees/
 python collectors/namebio.py
 python -m unittest discover -s tests -v
 node --test tests/*.test.mjs
+(cd merged/domainsales && node --test tests/*.test.mjs && python -m unittest discover -s tests -v)
 python scripts/build.py
+python tests/browser_smoke.py
+python merged/domainsales/tests/browser_smoke.py
 python -m http.server 8000 --directory dist
 ```
 

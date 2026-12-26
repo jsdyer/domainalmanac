@@ -1,0 +1,82 @@
+:root { color-scheme: light dark; --paper: #f0efdf; --surface: #faf9ed; --ink: #1d2420; --muted: #465347; --line: #a8af9d; --accent: #c4ed89; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+header, main, footer { width: min(100% - 2rem, 64rem); margin-inline: auto; }
+header { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 1.4rem; border-bottom: 1px solid var(--line); }
+a { color: inherit; text-underline-offset: .2em; }
+main { padding-block: 3rem; }
+h1 { font-size: clamp(2rem, 5vw, 3.8rem); line-height: 1.12; letter-spacing: -.04em; margin: .5rem 0 1rem; overflow-wrap: anywhere; }
+h2 { margin-top: 0; }
+.intro { max-width: 48rem; font-size: 1.12rem; }
+section { padding: clamp(1rem, 3vw, 2rem); margin-block: 2rem; background: var(--surface); border: 1px solid var(--line); }
+.panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+label { display: block; font-weight: 650; margin-bottom: .4rem; }
+textarea { display: block; width: 100%; padding: .8rem; resize: vertical; border: 1px solid var(--line); border-radius: .25rem; background: var(--paper); color: var(--ink); font: .95rem/1.5 ui-monospace, monospace; }
+.actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1rem; }
+button { padding: .65rem 1rem; min-height: 44px; border: 1px solid var(--line); border-radius: .25rem; background: var(--accent); color: #17201c; font: 650 .9rem/1.5 system-ui, sans-serif; cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
+#status { min-height: 1.6em; color: var(--muted); }
+aside { border-left: 3px solid var(--line); padding-left: 1rem; }
+footer { border-top: 1px solid var(--line); padding-block: 1.5rem; }
+:focus-visible { outline: 3px solid #ca6c1b; outline-offset: 4px; }
+.skip { position: absolute; top: -10rem; left: 1rem; padding: .5rem; background: var(--surface); }
+.skip:focus { top: .5rem; }
+[hidden] { display: none !important; }
+@media (max-width: 40rem) { .panels { grid-template-columns: 1fr; } main { padding-block: 1.5rem; } }
+@media (prefers-color-scheme: dark) { :root { --paper: #17201c; --surface: #222d26; --ink: #f0efdf; --muted: #c3cfbc; --line: #64755d; } }
+
+input, select { width: 100%; min-width: 0; min-height: 44px; padding: .55rem; border: 1px solid var(--line); border-radius: .25rem; background: var(--paper); color: var(--ink); font: inherit; }
+input[type="checkbox"] { width: auto; min-height: 0; margin-right: .35rem; }
+label.inline { display: inline-flex; align-items: center; min-height: 44px; }
+fieldset { margin: 1rem 0; border: 1px solid var(--line); min-width: 0; }
+legend { font-weight: 700; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: .5rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+#summary { margin: 1rem 0; padding: 1rem; border-left: 4px solid var(--accent); background: var(--paper); }
+#summary strong { font-size: 1.35rem; }
+#status:empty { display: none; }
+details { margin-block: 1rem; }
+summary { cursor: pointer; font-weight: 650; }
+.print-only { display: none; }
+@media print { header, footer, h1 + p, .actions, form, aside, .no-print { display: none; } .print-only { display: block; } main, section { width: 100%; padding: 0; margin: 0; border: 0; } }
+
+/* Keep prices aligned and the reporting window next to the comparison action. */
+:root{--paper:#edf5f7;--surface:#fff;--ink:#103744;--muted:#385663;--line:#a8c1ca;--accent:#ffcb71}
+@media(prefers-color-scheme:dark){:root{--paper:#0b242d;--surface:#103744;--ink:#f0fbff;--muted:#c1d8de;--line:#537987}}
+header{align-items:center;padding-block:.55rem;gap:.4rem 1rem}
+header a:first-child{padding:.65rem 0 .65rem 3.3rem;background:url(favicon.svg) left center/2.8rem no-repeat}
+main{padding-block:1rem}
+h1{font-size:clamp(1.8rem,4vw,3rem);max-width:31ch;text-wrap:balance}
+main>p{margin:.55rem 0}
+section{margin-block:1rem;padding:clamp(.85rem,2vw,1.35rem);border-radius:.55rem;border-top:4px solid #148191}
+section h2{margin-bottom:.35rem}
+section h2+p{margin-top:0}
+.panels{align-items:end;gap:.65rem}
+thead{background:#103744;color:#fff}
+th,td{font-variant-numeric:tabular-nums}
+@media(min-width:48rem){#extensions{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto}#keywords{grid-template-columns:minmax(0,1fr) auto}}
+@media(max-width:40rem){header{font-size:.89rem}.panels button{width:100%}}
+#retail{scroll-margin-top:1rem;overflow-wrap:anywhere}
+#breakdown{margin-top:1.2rem;padding:1rem;background:var(--paper);border-radius:.5rem}
+#breakdown h3{margin-top:0}
+#position{max-width:24rem}
+#impact strong{display:block;font-variant-numeric:tabular-nums}
+.share{height:.85rem;background:#6e8e9a;border-radius:.3rem;overflow:hidden;margin-top:.7rem}
+.share span{display:block;height:100%;background:#e19812}
+#impact p{max-width:68ch}
+#compare-editions { background: var(--paper); color: var(--ink); }
+#edition-status, #extension-status, #almanac { overflow-wrap: anywhere; }
+#edition-status { color: var(--muted); margin-block: .5rem; }
+#extension-results caption { text-align: left; font-weight: 650; padding-block: .4rem; }
+#extension-results small { display: block; font-weight: 500; color: var(--muted); }
+#extension-results.paired tbody tr:nth-child(even) { background: var(--paper); }
+/* Keep both dates, counts and USD figures visible together on a phone. */
+@media (max-width: 40rem) {
+  .table-scroll table, .table-scroll caption, .table-scroll tbody, .table-scroll tbody tr { display: block; }
+  .table-scroll thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .table-scroll tbody tr { border-top: 1px solid var(--line); padding: .4rem; }
+  .table-scroll tbody th, .table-scroll td { display: flex; flex-wrap: wrap; justify-content: space-between;
+    padding: 0; gap: 0 .5rem; border: 0; overflow-wrap: anywhere; }
+  .table-scroll td[data-label]::before { content: attr(data-label); color: var(--muted); }
+}

@@ -2,7 +2,7 @@
 
 from collections import defaultdict
 from html import escape
-from urllib.parse import urlencode
+from urllib.parse import urlencode, quote
 from xml.etree import ElementTree as ET
 
 BASE = "https://coolcode.ca/domainalmanac/"
@@ -165,6 +165,12 @@ def write_records(stage, edition):
     ordered = sorted(rows, key=lambda r: (r["periods"]["all"]["sale_count"], r["extension"]))
     directory = defaultdict(list)
     urls = [BASE + "records/", BASE + "registrar-fees/"]
+    # The nested sitemap also remains available at its original relative path.
+    sales = BASE + "domainsales/"
+    profiles = [node.text for node in ET.parse(stage / "domainsales/sitemap.xml").findall(".//{*}loc")]
+    if not profiles or any(not url.startswith(sales + "records/") for url in profiles):
+        raise ValueError("Invalid sales archive sitemap")
+    urls.extend([sales, *profiles])
     for i, r in enumerate(ordered):
         ext = r["extension"]
         name = escape(ext)
@@ -206,6 +212,7 @@ def write_records(stage, edition):
 <div class="record-notes">{largest_sale(r["periods"])}
 <section class="record-nearby"><h2>Similar sample sizes</h2>
 <p>These are the nearest extensions to {name} by all-time sales count.</p><ul>{others}</ul>
+<p><a href="../../domainsales/?extensions={quote(ext, safe='')}&amp;period=1y#extensions">Compare {name} with the saved Domain Sales edition</a></p>
 {fees}</section></div>
 <section class="record-source"><h2>Source and scope</h2>
 <p>These figures come from NameBio’s public TLDStats and cover reported aftermarket transactions. The dataset supplies counts and USD aggregates. It does not identify which names sold in a particular window. Individual asking prices and registration fees are separate measures.</p>

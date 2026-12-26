@@ -11,8 +11,8 @@
     <link rel="preload" href="./exchange.webp" as="image">
     <link rel="preload" href="./fonts/display.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./folio.css?v=1">
-    <link rel="stylesheet" href="./market.css?v=1">
-    <script type="module" src="./app.mjs?v=folio"></script>
+    <link rel="stylesheet" href="./market.css?v=retail">
+    <script type="module" src="./app.mjs?v=retail"></script>
     {{VISIT_COUNTER}}
   </head>
   <body data-tool="domainalmanac" data-no-coolcode-discovery>
@@ -20,14 +20,14 @@
     <header class="mast">
       <nav aria-label="Domain Market Almanac">
         <a href="https://coolcode.ca/" class="home">CoolCode.ca</a>
-        <div><a href="#compare" aria-current="page">Compare sales</a><a href="./records/">Extension directory</a><a href="./registrar-fees/">Registrar fees</a><a href="#sources">Sources</a></div>
+        <div><a href="#compare" aria-current="page">Compare sales</a><a href="#retail">Retail keywords</a><a href="./records/">Extension directory</a><a href="./registrar-fees/">Registrar fees</a><a href="./domainsales/">Saved edition</a><a href="#sources">Sources</a></div>
       </nav>
     </header>
     <main>
       <div class="intro">
         <p class="eyebrow">NameBio &nbsp; / &nbsp; {{COUNT}} extensions</p>
         <h1>{{TITLE}}</h1>
-        <p>Compare reported domain resale prices and see how much a single sale can change the average.</p>
+        <p>Compare domain prices by extension or retail keyword. See how much one sale can change the average.</p>
         <small data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small>
       </div>
       <section class="bench" id="compare" aria-labelledby="bench-title">
@@ -54,7 +54,7 @@
           <div id="metrics" role="group" aria-label="Chart measure"></div>
           <div id="bars" aria-live="polite"></div>
           <p class="scale">Each bar starts at zero. Select a bar to see the full extension record.</p>
-          <div class="actions"><a href="#outlier">Remove the highest sale ↓</a><a href="#figures">View exact figures ↓</a><a href="#compare">Edit extensions ↑</a></div>
+          <div class="actions"><a href="#outlier">Remove the highest sale ↓</a><a href="#figures">View exact figures ↓</a><a id="edition-link" href="./domainsales/#extensions">Compare with {{SAVED_AT}} →</a><a href="#compare">Edit extensions ↑</a></div>
         </section>
         <section id="ranking" hidden aria-labelledby="rank-title">
           <div class="section-head"><h2 id="rank-title">Market leaders</h2><a id="all-ranked" href="./records/">Full list ↗</a></div>
@@ -63,6 +63,22 @@
           <p id="basis"></p>
         </section>
       </div>
+      <section id="retail" aria-labelledby="keyword-title">
+        <div class="section-head">
+          <h2 id="keyword-title">Where does a keyword sell best?</h2>
+          <span class="stamp">{{KEYWORDS}} retail keywords · USD · {{SAVED_AT}}</span>
+        </div>
+        <p>Compare the same word on its own, at the start, in the middle or at the end of a domain.</p>
+        <form id="keyword-form" hidden>
+          <label for="keyword">Keyword without an extension</label>
+          <input type="text" id="keyword" name="keyword" value="cloud" maxlength="100" autocomplete="off" required>
+          <button type="submit">Find retail sales</button>
+        </form>
+        <p id="keyword-status" role="status"></p>
+        <div id="keyword-rows"></div>
+        <p class="small">NameBio’s saved retail edition covers sales of US$100 or more across extensions. It does not change with the time window above. The lookup requests a file by first character. Opening a position link puts the word and comparison in the URL.</p>
+        <p class="actions"><a href="./domainsales/records/">Browse keyword profiles</a><a href="./domainsales/?keyword=linux&amp;position=exact#retail">Try the Linux price test →</a></p>
+      </section>
       <section id="figures" aria-labelledby="exact-title">
         <div class="section-head"><h2 id="exact-title">Sales at a glance</h2><button id="export" class="plain" hidden>Download CSV</button></div>
         <p id="table-context">{{DEFAULT_PERIOD}} · reported aftermarket transactions</p>
@@ -95,7 +111,7 @@
         <div id="impacts"></div>
         <p class="small">All bars start at zero and share a scale. Remove just one highest sale per extension, even for ties. The remaining average can still be skewed. These summaries cannot identify a particular transaction.</p>
         <p class="actions"><a id="impact-link">Link to this test</a> · <a href="?tld=com&amp;compare=ca&amp;also=&amp;period=1y&amp;measure=price_avg#outlier">Try .com and .ca</a></p>
-        <p><a id="sales-handoff">Take these extensions and this period into Domain Sales →</a> Compare the capture dates before comparing values. Its keyword search is separate.</p>
+        <p><a id="sales-handoff">View these extensions in the saved Domain Sales edition →</a> A rolling period ends on each edition’s own date.</p>
       </section>
       {{HIGHLIGHTS}}
       <section class="receipt">
