@@ -1,6 +1,8 @@
 # Domain Market Almanac
 
 <!-- coolcode:guide -->
+Compare retail sales of names starting with Toronto and Vancouver. In the December 6, 2026 NameBio capture, the counts are nearly tied at 23 and 22. Remove the highest sale in each row to see what one US$140,000 sale does to the Toronto average. These words describe the names, not the buyers’ locations.
+
 Try .com against .ca over the past year. Set aside one top sale in each extension to see whether the highest average changes. Choose **Compare with** to match these extensions and the same time window across two dates. Under **Retail keywords**, enter “cloud” and choose a position to test the effect of the largest sale on the average.
 
 Compare the past year for .ca, .games and .lol, then switch from sales counts to average or highest prices. Open any bar to see the corresponding period highlighted in the extension record. Read the number of reported transactions beside the dollar average. A single sale can move a small sample considerably.
@@ -11,6 +13,12 @@ Compare the past year for .ca, .games and .lol, then switch from sales counts to
 Try the [past year's average prices for .com, .ai and .io](https://coolcode.ca/domainalmanac/?tld=com&compare=ai&also=io&period=1y&measure=price_avg#board). Changing the measure also updates the market leaders for the entire edition. The average price list requires ten reported sales in that window to keep a single transaction from leading it. Other rankings require at least one. The directory and direct comparisons still show smaller samples. Copy the comparison link or download the selected rows as CSV with the date and figures after removing one high sale.
 
 Search the [directory](https://coolcode.ca/domainalmanac/records/) by suffix, set a minimum count or average and pick up to three extensions, even across different searches. The directory link includes the search, filters and picks. Open a profile to see its complete table. The alphabetical list and all profiles also work without JavaScript.
+
+## Comparing words in domain names
+
+[Start with Toronto and Vancouver](https://coolcode.ca/domainalmanac/?first=Toronto&second=Vancouver&place=start#word-prices). The first chart uses reported retail sales of US$100 or more across extensions from the separately dated keyword snapshot. The ellipsis marks other text in the domain before its extension. The two groups can overlap. A missing group means the saved file has no such record. A dash after removing the only sale leaves no average. Both bars scale from zero to the larger displayed mean. The calculation uses the sum divided by the count. Removing the highest subtracts one maximum and one sale, even in a tie.
+
+Edit `wordPairs` in `config/market.json` to offer more choices, for example `["Cloud","Home"]`. Use two distinct alphanumeric keywords from the saved edition. Both opening words must have a start record. Rebuild as below and check the opening bars, links and updated values before publishing. The initial rows and all preset figures are embedded in the HTML. For other words the browser fetches only the matching first-character files. Typing or submitting a word pair does not add it to the URL. Following a chart or detail link puts those words in the address.
 
 ## Sensitivity to the largest sale
 

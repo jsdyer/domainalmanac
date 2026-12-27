@@ -11,25 +11,55 @@
     <link rel="preload" href="./exchange.webp" as="image">
     <link rel="preload" href="./fonts/display.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./folio.css?v=1">
-    <link rel="stylesheet" href="./market.css?v=top-sale">
+    <link rel="stylesheet" href="./market.css?v=words">
     <script type="module" src="./app.mjs?v=top-sale"></script>
+    <script type="module" src="./words.mjs"></script>
     {{VISIT_COUNTER}}
   </head>
   <body data-tool="domainalmanac" data-no-coolcode-discovery>
     <a class="skip" href="#compare">Skip to comparison</a>
+    <main>
+      <section id="word-prices" aria-labelledby="word-title">
+        <div class="intro">
+          <h1>{{TITLE}}</h1>
+          <a href="#compare">Compare .ca &amp; more ↓</a>
+        </div>
+        <div class="word-body">
+          <div>
+            <h2 id="word-title">What did domains starting with these words sell for?</h2>
+            <p class="word-meta">Average USD · NameBio retail sales of $100+ · <time>{{SAVED_AT}}</time></p>
+            <div id="word-chart" aria-live="polite">{{WORD_BARS}}</div>
+          </div>
+          <div id="word-tools" hidden>
+            <div class="word-select">
+              <select aria-label="Word position in domain" id="place">
+                <option value="start">Starts with</option><option value="end">Ends with</option>
+                <option value="exact">Whole name</option><option value="middle">Middle</option>
+              </select>
+              <select aria-label="Compare two words" id="pair">{{WORD_OPTIONS}}</select>
+            </div>
+            <label class="trim"><input id="trim" type="checkbox">Remove each word’s top sale</label>
+            <div class="word-links">
+              <button class="plain" id="other-words" aria-expanded="false" aria-controls="word-form">Try your words</button>
+              <a id="word-link">Link to this chart</a>
+            </div>
+            <form id="word-form" hidden>
+              <label>First word<input id="one" required maxlength="100" autocomplete="off"></label>
+              <label>Second word<input id="two" required maxlength="100" autocomplete="off"></label>
+              <button type="submit">Go</button>
+              <small>Only first-letter files are requested. Follow a link to put the words in the URL.</small>
+            </form>
+          </div>
+          <p class="word-note">Includes different endings like .ca and .com. The words tell us nothing about where the buyers live.</p>
+        </div>
+        <script type="application/json" id="word-data">{{WORD_DATA}}</script>
+      </section>
     <header class="mast">
       <nav aria-label="Domain Market Almanac">
         <a href="https://coolcode.ca/" class="home">CoolCode.ca</a>
         <div><a href="#compare" aria-current="page">Compare sales</a><a href="#retail">Retail keywords</a><a href="./records/">Extension directory</a><a href="./registrar-fees/">Registrar fees</a><a href="./domainsales/">Saved edition</a><a href="#sources">Sources</a></div>
       </nav>
     </header>
-    <main>
-      <div class="intro">
-        <p class="eyebrow">NameBio &nbsp; / &nbsp; {{COUNT}} extensions</p>
-        <h1>{{TITLE}}</h1>
-        <p>Compare domain prices by extension or retail keyword. See how much one sale can change the average.</p>
-        <small data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small>
-      </div>
       <section class="bench" id="compare" aria-labelledby="bench-title">
         <div class="section-head">
           <h2 id="bench-title">Compare extensions</h2>
@@ -138,6 +168,8 @@
       </section>
       <section id="sources">
         <h2>How to read the figures</h2>
+        <small data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small>
+        <p>The opening chart uses the saved retail keyword edition. The dots show where other text falls before the extension. Select a word for its source totals. Bars start at zero and share a scale. Each adjusted mean subtracts one maximum from that word’s total and divides by the remaining sale count. A single sale leaves no average. Groups can overlap.</p>
         <p>Comparisons run in your browser. Submitted extensions, the time window and the chart measure appear in the address. Sharing or reloading a link sends those choices to CoolCode. Links use the latest available file. The CSV includes only the selected extensions and period.</p>
         <p>
           NameBio’s sample includes reported aftermarket transactions. Rolling windows overlap, so adding the

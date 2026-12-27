@@ -10,6 +10,7 @@ import subprocess
 import sys
 from records import stat_cells, write_records
 from search_metadata import add_search_metadata
+from words import word_panel
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -98,6 +99,7 @@ def build(root=ROOT):
             )
         picks = highlights(records, edition["checked_at"])
         replacements = {
+            **word_panel(stage / "domainsales/data", saved, defaults["wordPairs"]),
             "HIGHLIGHTS": picks,
             "JUMP": '<a href="#highlights">See standout sales ↓</a>' if picks else "",
             "TITLE": escape(tool["title"]).replace(" Almanac"," <em>Almanac</em>"),

@@ -1,5 +1,13 @@
 {
   "defaults": [".ca", ".games", ".lol"],
+  "wordPairs": [
+    ["Toronto", "Vancouver"],
+    ["Hockey", "Maple"],
+    ["Snow", "Ice"],
+    ["Halifax", "Ottawa"],
+    ["Coffee", "Beer"],
+    ["Summer", "Winter"]
+  ],
   "period": "1y",
   "directoryPageSize": 24,
   "leaderRows": 5,
