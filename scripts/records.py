@@ -1,6 +1,7 @@
 """Build the no-JavaScript edition and the child sitemap from published statistics."""
 
 from collections import defaultdict
+from decimal import Decimal, ROUND_HALF_UP
 from html import escape
 from urllib.parse import urlencode, quote
 from xml.etree import ElementTree as ET
@@ -13,15 +14,26 @@ def usd(value):
     return "${:,.2f}".format(value).removesuffix(".00")
 
 
-def stat_cells(stats, highest_count=None):
+def adjusted_price(stats):
+    """No-script comparison, using the same totals as withoutHighest in model.mjs."""
+    n, total, top = (stats[k] for k in ("sale_count", "price_sum", "price_max"))
+    if n < 2 or total <= 0 or top < 0 or top > total or top*n + 0.01 < total:
+        return "—"
+    average = (Decimal(str(total)) - Decimal(str(top))) / (n - 1)
+    display = average.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    return "$" + f"{display:,.2f}".rstrip("0").rstrip(".")
+
+
+def stat_cells(stats, highest_count=None, *, preview=False):
     count = stats["sale_count"]
     measure = f"{count:,}"
+    adjusted = f"<td>{adjusted_price(stats)}</td>" if preview else ""
     if highest_count:
         width = round(100 * count / highest_count, 1)
         measure = f'<span class="count-value" style="--share:{width}%">{count:,}</span>'
     return (
         f"<td>{measure}</td><td>{usd(stats['price_sum'])}</td>"
-        f"<td>{usd(stats['price_avg']) if count else '—'}</td><td>{usd(stats['price_max']) if count else '—'}</td>"
+        f"<td>{usd(stats['price_avg']) if count else '—'}</td>{adjusted}<td>{usd(stats['price_max']) if count else '—'}</td>"
     )
 
 

@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 from build import build
 from collectors import namebio
-from records import stat_cells
+from records import stat_cells, adjusted_price
 
 
 class MarketTests(unittest.TestCase):
@@ -26,6 +26,14 @@ class MarketTests(unittest.TestCase):
         self.assertTrue(all(r["periods"]["all"]["sale_count"] > 0 for r in names.values()))
         self.assertTrue(re.fullmatch("[0-9a-f]{64}", edition["source_sha256"]))
         self.assertIn("—", stat_cells({"sale_count": 0, "price_sum": 0, "price_avg": 0, "price_max": 0}))
+
+    def test_default_comparison_shows_the_adjusted_mean_and_keeps_profile_columns(self):
+        stats = dict(sale_count=9, price_sum=5069, price_max=1000, price_avg=563.22)
+        self.assertEqual(adjusted_price(stats), '$508.63')
+        self.assertEqual(stat_cells(stats).count('<td>'), 4)
+        self.assertIn('<td>$563.22</td><td>$508.63</td><td>$1,000</td>', stat_cells(stats, preview=True))
+        for case in [dict(sale_count=0), dict(sale_count=1), dict(price_sum=40), dict(price_max=1)]:
+            self.assertEqual(adjusted_price({**stats, **case}), '—')
 
     def test_invalid_or_truncated_refresh_keeps_last_good_result(self):
         with tempfile.TemporaryDirectory() as d:

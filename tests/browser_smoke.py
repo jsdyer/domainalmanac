@@ -132,6 +132,8 @@ def main():
                 static = off.new_page()
                 static.goto(url)
                 assert static.locator("#results tr").count() == 3
+                assert static.locator("#results tr td:nth-child(5)").count() == 3
+                assert static.evaluate("document.documentElement.scrollWidth <= innerWidth")
                 static.get_by_role("link", name=".ca", exact=True).click()
                 assert static.locator("h1").text_content() == ".ca domain sales"
                 assert static.locator("tbody tr").count() == 10

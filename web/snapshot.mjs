@@ -1,4 +1,4 @@
-import {normalize, measures, windows, withoutHighest} from './model.mjs';
+import {dollars, normalize, measures, windows, withoutHighest} from './model.mjs';
 
 export function comparisonParams(extensions,period,measure){
   const [tld='',compare='',also='']=extensions.map(item=>normalize(item).slice(1));
@@ -24,6 +24,19 @@ export function leaderboard(records,period,metric,min=1) {
     row.rank=rank;
   });
   return rows;
+}
+
+// Use the same full-precision totals as the detailed panel and round for display only.
+export function topSalePreview(stats) {
+  const impact = withoutHighest(stats);
+  if (!impact) return {amount: null, note: stats.sale_count ? 'Unavailable' : 'No sales'};
+  if (impact.rest === null) return {amount: null, note: 'No sales left'};
+  const {average, rest} = impact;
+  const amount = dollars(rest);
+  const drop = 100 * (1 - rest / average);
+  if (dollars(average) === amount) return {amount, note: 'Same to the cent'};
+  const percent = drop < 0.1 ? '<0.1' : drop.toFixed(1);
+  return {amount, note: percent + '% lower'};
 }
 
 export function comparisonCsv(state,checked){

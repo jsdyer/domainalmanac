@@ -1,5 +1,5 @@
 """Check the same selections across charts, exports and the filtered directory."""
-import csv
+import csv, re
 from playwright.sync_api import expect
 from urllib.parse import urlsplit, parse_qs
 
@@ -11,6 +11,12 @@ def check_market(page, base):
     expect(page.locator('#bars a')).to_have_count(3)
     page.locator('[value="price_avg"]').click()
     expect(page.locator('#basis')).to_contain_text('at least')
+    # The adjusted figures match the existing detailed panel for every selection.
+    for i in range(3):
+        adjusted = page.locator('#results tr').nth(i).locator('td').nth(3).inner_text()
+        if adjusted != '—':
+            expect(page.locator('#bars a').nth(i).locator('.top-sale')).to_contain_text(adjusted)
+            expect(page.locator('#impacts article').nth(i).locator('b').last).to_have_text(adjusted)
     first = page.locator('#ranked strong').first.inner_text()
     picks = [s.lstrip('.') for s in page.locator('#bars strong').all_text_contents()]
     assert parse_qs(urlsplit(page.locator('#directory-pick').get_attribute('href')).query)['pick'] == picks
@@ -34,3 +40,36 @@ def check_market(page, base):
     page.locator('#examples button').first.click()
     expect(page.locator('#board')).to_be_visible()
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+
+    # Exercise the live selectors with known counts, independent of the daily capture.
+    def fixture(route):
+        original=route.fetch()
+        market=original.json()
+        sample={'.ca':(3,205,100),'.com':(1,400,400),'.io':(0,0,0)}
+        for record in market['records']:
+            if record['extension'] in sample:
+                n,total,high=sample[record['extension']]
+                record['periods']['1y'].update(sale_count=n,price_sum=total,price_max=high,
+                                               price_avg=round(total/n,2) if n else 0)
+        route.fulfill(response=original,json=market)
+    source=base+'data/market.json'
+    page.route(source,fixture)
+    try:
+        page.goto(base+'?tld=ca&compare=com&also=io&period=1y&measure=price_avg#board')
+        bars=page.locator('#bars a')
+        expect(bars.first).to_contain_text('$52.5 · 23.2% lower')
+        expect(bars.first).to_have_accessible_name(re.compile('Without top sale.*23.2% lower'))
+        expect(bars.nth(1)).to_contain_text('No sales left')
+        expect(bars.nth(2)).to_contain_text('No sales')
+        expect(bars.nth(2).locator('.top-sale')).to_have_count(0)
+        expect(page.locator('#results tr td:nth-child(5)')).to_have_text(['$52.5','—','—'])
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        page.locator('[value="sale_count"]').click()
+        expect(page.locator('#bars .top-sale')).to_have_count(0)
+        page.locator('[value="price_avg"]').click()
+        expect(bars.first).to_contain_text('23.2% lower')
+        page.select_option('#period','1m')
+        expect(page.locator('#board-title')).to_contain_text('past month')
+        expect(page.locator('#bars')).not_to_contain_text('$52.5 · 23.2% lower')
+    finally:
+        page.unroute(source,fixture)

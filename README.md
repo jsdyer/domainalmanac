@@ -14,6 +14,8 @@ Search the [directory](https://coolcode.ca/domainalmanac/records/) by suffix, se
 
 ## Sensitivity to the largest sale
 
+Choose **Average USD** for the average after removing one highest sale under each bar. The percentage compares that amount with the mean of all sales using unrounded totals. The bars still show the original reported averages. **Sales at a glance** puts both amounts side by side for any measure, including the default selection without JavaScript. A dash means that no adjusted average is available. Open **Remove the highest sale** and expand **Check the math** for the exact amounts.
+
 [Open the two-extension comparison](https://coolcode.ca/domainalmanac/?tld=com&compare=ca&also=&period=1y&measure=price_avg#outlier). Each row subtracts the published high once from the reported USD total and divides by one fewer sale. Rankings use averages rounded to cents among extensions with at least two valid sales. A single transaction leaves no comparison. A tie at the high removes exactly one. The source supplies aggregates and cannot identify which transaction was removed. The extension and keyword captures use NameBio and retain their individual retrieval dates.
 
 ## Retail keywords and saved editions

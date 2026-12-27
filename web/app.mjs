@@ -1,5 +1,5 @@
 import {updateSelection} from './retail.mjs';
-import {comparisonParams, examples, leaderboard, comparisonCsv, directoryURL} from './snapshot.mjs';
+import {comparisonParams, examples, leaderboard, comparisonCsv, directoryURL, topSalePreview} from './snapshot.mjs?v=top-sale';
 import { withoutHighest, comparisonLeaders, windows, number, dollars, normalize, selection, measures, chartRows } from './model.mjs';
 const $ = (id) => document.getElementById(id);
 const names = ['tld', 'compare-input', 'also'];
@@ -105,7 +105,7 @@ async function start() {
       link.href = './records/' + r.slug + '/#period-' + period;
       link.className = 'bar';
       const label = cell('strong', r.extension);
-      const count = metric === 'sale_count' ? '' : number(r.count) + (r.count === 1 ? ' sale' : ' sales');
+      const count = metric === 'sale_count' || r.value === null ? '' : number(r.count) + (r.count === 1 ? ' sale' : ' sales');
       const amount = r.value === null ? 'No sales' :
         metric === 'sale_count' ? number(r.value) : dollars(r.value);
       const track = cell('span', '');
@@ -113,7 +113,17 @@ async function start() {
       track.setAttribute('aria-hidden', 'true');
       track.style.setProperty('--width', r.width + '%');
       link.append(label, cell('small', count), cell('b', amount), track);
-      link.setAttribute('aria-label',r.extension+' · '+amount+' · '+measures[metric]+' · '+windows[period]+'. See extension record');
+      const description = [r.extension, count, amount, measures[metric], windows[period]];
+      if (metric === 'price_avg' && r.count) {
+        const {amount: adjusted, note} = topSalePreview(byName.get(r.extension).periods[period]);
+        const preview = cell('span', 'Without top sale');
+        preview.className = 'top-sale';
+        const summary = adjusted === null ? note : adjusted + ' · ' + note;
+        preview.append(cell('span', summary));
+        link.append(preview);
+        description.push('Without top sale', summary);
+      }
+      link.setAttribute('aria-label',description.filter(Boolean).join(' · ')+'. See extension record');
       return link;
     });
     $('bars').replaceChildren(...bars);
@@ -216,6 +226,7 @@ async function start() {
         sample,
         cell('td', dollars(stats.price_sum)),
         cell('td', stats.sale_count ? dollars(stats.price_avg) : '—'),
+        cell('td', topSalePreview(stats).amount ?? '—'),
         cell('td', stats.sale_count ? dollars(stats.price_max) : '—'),
       );
       return tr;

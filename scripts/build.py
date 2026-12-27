@@ -94,7 +94,7 @@ def build(root=ROOT):
         for ext in defaults["defaults"]:
             r = records[ext]
             default_rows.append(
-                f'<tr><th scope="row"><a href="./records/{r["slug"]}/">{escape(ext)}</a></th>{stat_cells(r["periods"][period], highest)}</tr>'
+                f'<tr><th scope="row"><a href="./records/{r["slug"]}/">{escape(ext)}</a></th>{stat_cells(r["periods"][period], highest, preview=True)}</tr>'
             )
         picks = highlights(records, edition["checked_at"])
         replacements = {

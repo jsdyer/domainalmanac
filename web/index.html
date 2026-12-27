@@ -11,8 +11,8 @@
     <link rel="preload" href="./exchange.webp" as="image">
     <link rel="preload" href="./fonts/display.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./folio.css?v=1">
-    <link rel="stylesheet" href="./market.css?v=retail">
-    <script type="module" src="./app.mjs?v=retail"></script>
+    <link rel="stylesheet" href="./market.css?v=top-sale">
+    <script type="module" src="./app.mjs?v=top-sale"></script>
     {{VISIT_COUNTER}}
   </head>
   <body data-tool="domainalmanac" data-no-coolcode-discovery>
@@ -90,6 +90,7 @@
                 <th scope="col">Sales</th>
                 <th scope="col">Total USD</th>
                 <th scope="col">Average USD</th>
+                <th scope="col">Average without top sale (USD)</th>
                 <th scope="col">Highest USD</th>
               </tr>
             </thead>
@@ -99,7 +100,7 @@
           </table>
         </div>
         <p class="small">
-          Open an extension to see its other time windows. An em dash means there were no recorded sales in that window.
+          Open an extension to see its other time windows. The adjusted average removes one highest sale, even for ties. A dash means the price is unavailable. Removing the only sale leaves no average.
           <a href="./records/">Browse all {{COUNT}} extension profiles</a> · <a href="https://api.namebio.com/tldstats-download">NameBio source CSV</a>.
         </p>
         <noscript><p>Choose an extension profile for its full table of results.</p></noscript>
