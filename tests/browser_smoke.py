@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+from runpy import run_path
 from tempfile import TemporaryDirectory
 from threading import Thread
 from playwright.sync_api import sync_playwright
@@ -50,6 +51,29 @@ def check_retail(page, url):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
+def check_timeline(browser, url, width):
+    page = browser.new_page(viewport={"width": width, "height": 820})
+    page.goto(url + "?tld=ca&compare=com&also=co.uk#board")
+    page.click("#timeline-link")
+    page.wait_for_selector("#difference strong")
+    assert page.url.endswith("/tldtimeline/#left=ca&right=com")
+    assert "WHOIS" in page.inner_text("#difference")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.click("#switch")
+    page.click("#sales")
+    page.wait_for_selector("#bars a")
+    assert page.locator("#bars strong").all_text_contents() == [".com", ".ca"]
+    assert page.locator("#period").input_value() == "all"
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.goto(url + "tldtimeline/#left=shaw&right=rogers")
+    page.wait_for_selector("#difference strong")
+    assert page.locator("#sales").is_hidden()
+    page.goto(url + "?tld=co.uk&compare=ca&also=#board")
+    page.wait_for_selector("#bars a")
+    assert page.locator("#timeline-link").is_hidden()
+    page.close()
+
+
 def main():
     screenshots = ROOT / "browser-checks"
     screenshots.mkdir(exist_ok=True)
@@ -61,7 +85,12 @@ def main():
         try:
             with sync_playwright() as pw:
                 browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
+                # Exercise the same nested files the parent actually publishes.
+                timeline = run_path(str(ROOT / "merged/tldtimeline/tests/browser_smoke.py"))
+                for width in (1280, 768, 390, 320):
+                    timeline["exercise"](browser, url.removesuffix("domainalmanac/"), width)
                 for width in (320, 1200):
+                    check_timeline(browser, url, width)
                     fees = browser.new_page(viewport={"width": width, "height": 800})
                     fees.goto(url + "registrar-fees/?extension=net")
                     fees.wait_for_selector("#results")

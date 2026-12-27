@@ -1,0 +1,76 @@
+{
+  "edition": "2026-12-24",
+  "icann": "https://newgtlds.icann.org/en/program-status/delegated-strings",
+  "iana": "https://www.iana.org/domains/root/db",
+  "root": "https://data.iana.org/TLD/tlds-alpha-by-domain.txt",
+  "whois": "https://www.iana.org/whois?q=",
+  "alsoCheck": [
+    "quebec",
+    "xyz",
+    "game",
+    "online",
+    "blog",
+    "dev"
+  ],
+  "expected": {
+    "active": 1435,
+    "retired": 155,
+    "delegated": 1235,
+    "retiredInRound": 134
+  },
+  "requireCreated": [
+    "com",
+    "ca",
+    "museum",
+    "quebec",
+    "xyz",
+    "net",
+    "uk",
+    "aero",
+    "biz",
+    "coop",
+    "info",
+    "name",
+    "pro"
+  ],
+  "examples": [
+    [
+      "quebec",
+      "xyz"
+    ],
+    [
+      "ca",
+      "com"
+    ],
+    [
+      "game",
+      "games"
+    ],
+    [
+      "museum",
+      "info"
+    ],
+    [
+      "su",
+      "ru"
+    ],
+    [
+      "xn--unup4y",
+      "game"
+    ],
+    [
+      "web",
+      "merck"
+    ],
+    [
+      "rogers",
+      "fido"
+    ]
+  ],
+  "reports": "https://www.iana.org/reports",
+  "withoutDate": [
+    "merck",
+    "web"
+  ],
+  "reportsExpected": 1639
+}

@@ -49,6 +49,26 @@ def highlights(records, checked):
             '<p>The extension totals do not identify the buyer, seller or domain. A high sale can pull the average up.</p></section>')
 
 
+def build_timeline(root, stage, records):
+    timeline = root / "merged/tldtimeline"
+    subprocess.run([sys.executable, "scripts/build.py"], cwd=timeline, check=True)
+    site = stage / "tldtimeline"
+    shutil.copytree(timeline / "dist", site)
+    settings = json.loads((site / "data/settings.json").read_text())
+    latest = settings["editions"][-1]
+    history = json.loads((site / "data" / f"{latest}.json").read_text())
+    # A compound market suffix like .co.uk has no separate IANA root date.
+    market = {ext[1:] for ext in records if ext.startswith(".") and "." not in ext[1:]}
+    shared = market.intersection(row[0] for row in history["rows"])
+    index = site / "index.html"
+    page = index.read_text()
+    if not shared or page.count('data-market=""') != 1:
+        raise ValueError("Cannot link extension sales to the registry timeline")
+    names = escape(" ".join(sorted(market)))
+    index.write_text(page.replace('data-market=""', f'data-market="{names}"'))
+    return shared
+
+
 def build(root=ROOT):
     edition = json.loads((root / "data/market.json").read_text(encoding="utf-8"))
     defaults = json.loads((root / "config/market.json").read_text())
@@ -89,7 +109,8 @@ def build(root=ROOT):
         subprocess.run([sys.executable, "scripts/build.py"], cwd=sales, check=True)
         shutil.copytree(sales / "dist", stage / "domainsales")
         saved = json.loads((stage / "domainsales/data/index.json").read_text())
-        write_records(stage, edition)
+        shared = build_timeline(root, stage, records)
+        write_records(stage, edition, shared)
         default_rows = []
         highest = max(records[e]["periods"][period]["sale_count"] for e in defaults["defaults"])
         for ext in defaults["defaults"]:
@@ -101,6 +122,7 @@ def build(root=ROOT):
         replacements = {
             **word_panel(stage / "domainsales/data", saved, defaults["wordPairs"]),
             "HIGHLIGHTS": picks,
+            "TIMELINE": escape(" ".join(sorted(shared))),
             "JUMP": '<a href="#highlights">See standout sales ↓</a>' if picks else "",
             "TITLE": escape(tool["title"]).replace(" Almanac"," <em>Almanac</em>"),
             "DESCRIPTION": escape(tool["description"], quote=True),

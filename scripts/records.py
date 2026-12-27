@@ -168,7 +168,7 @@ def largest_sale(periods):
             'The comparison cannot tell you the median or value a particular name.</p></section>')
 
 
-def write_records(stage, edition):
+def write_records(stage, edition, shared):
     rows = edition["records"]
     dest = stage / "records"
     dest.mkdir()
@@ -176,7 +176,7 @@ def write_records(stage, edition):
     date = edition["checked_at"]
     ordered = sorted(rows, key=lambda r: (r["periods"]["all"]["sale_count"], r["extension"]))
     directory = defaultdict(list)
-    urls = [BASE + "records/", BASE + "registrar-fees/"]
+    urls = [BASE + "records/", BASE + "registrar-fees/", BASE + "tldtimeline/"]
     # The nested sitemap also remains available at its original relative path.
     sales = BASE + "domainsales/"
     profiles = [node.text for node in ET.parse(stage / "domainsales/sitemap.xml").findall(".//{*}loc")]
@@ -210,6 +210,12 @@ def write_records(stage, edition):
             f'<tr id="period-{p}"><th scope="row">{escape(windows[p])}</th>{stat_cells(r["periods"][p])}</tr>'
             for p in ORDER
         )
+        history = ""
+        right = "com" if ext == ".ca" else "ca"
+        if ext[1:] in shared and right in shared:
+            params = escape(urlencode({"left": ext[1:], "right": right}))
+            history = (f'<p><a href="../../tldtimeline/#{params}">'
+                       f'Trace the registry history of {name} and .{right}</a></p>')
         fees = (
             f'<p>What does a registrar pay to renew a {name}? '
             f'<a href="../../registrar-fees/?extension={ext[1:]}">Compare registry and ICANN fees</a>.</p>'
@@ -225,7 +231,7 @@ def write_records(stage, edition):
 <section class="record-nearby"><h2>Similar sample sizes</h2>
 <p>These are the nearest extensions to {name} by all-time sales count.</p><ul>{others}</ul>
 <p><a href="../../domainsales/?extensions={quote(ext, safe='')}&amp;period=1y#extensions">Compare {name} with the saved Domain Sales edition</a></p>
-{fees}</section></div>
+{history}{fees}</section></div>
 <section class="record-source"><h2>Source and scope</h2>
 <p>These figures come from NameBio’s public TLDStats and cover reported aftermarket transactions. The dataset supplies counts and USD aggregates. It does not identify which names sold in a particular window. Individual asking prices and registration fees are separate measures.</p>
 <p><a href="{escape(edition["source_url"], quote=True)}">Read NameBio’s definitions</a> · <a href="{escape(edition["download_url"], quote=True)}">Open the publisher’s extension data</a></p></section>'''

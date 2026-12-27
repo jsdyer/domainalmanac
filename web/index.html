@@ -12,7 +12,7 @@
     <link rel="preload" href="./fonts/display.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./folio.css?v=1">
     <link rel="stylesheet" href="./market.css?v=position">
-    <script type="module" src="./app.mjs?v=top-sale"></script>
+    <script type="module" src="./app.mjs?v=timeline"></script>
     <script type="module" src="./words.mjs?v=position"></script>
     {{VISIT_COUNTER}}
   </head>
@@ -66,7 +66,7 @@
     <header class="mast">
       <nav aria-label="Domain Market Almanac">
         <a href="https://coolcode.ca/" class="home">CoolCode.ca</a>
-        <div><a href="#compare" aria-current="page">Compare sales</a><a href="#retail">Retail keywords</a><a href="./records/">Extension directory</a><a href="./registrar-fees/">Registrar fees</a><a href="./domainsales/">Saved edition</a><a href="#sources">Sources</a></div>
+        <div><a href="#compare" aria-current="page">Compare sales</a><a href="#retail">Retail keywords</a><a href="./records/">Extension directory</a><a href="./tldtimeline/">TLD Timeline</a><a href="./registrar-fees/">Registrar fees</a><a href="./domainsales/">Saved edition</a><a href="#sources">Sources</a></div>
       </nav>
     </header>
       <section class="bench" id="compare" aria-labelledby="bench-title">
@@ -93,7 +93,7 @@
           <div id="metrics" role="group" aria-label="Chart measure"></div>
           <div id="bars" aria-live="polite"></div>
           <p class="scale">Each bar starts at zero. Select a bar to see the full extension record.</p>
-          <div class="actions"><a href="#outlier">Remove the highest sale ↓</a><a href="#figures">View exact figures ↓</a><a id="edition-link" href="./domainsales/#extensions">Compare with {{SAVED_AT}} →</a><a href="#compare">Edit extensions ↑</a></div>
+          <div class="actions"><a href="#outlier">Remove the highest sale ↓</a><a href="#figures">View exact figures ↓</a><a id="edition-link" href="./domainsales/#extensions">Compare with {{SAVED_AT}} →</a><a id="timeline-link" data-ext="{{TIMELINE}}" hidden></a><a href="#compare">Edit extensions ↑</a></div>
         </section>
         <section id="ranking" hidden aria-labelledby="rank-title">
           <div class="section-head"><h2 id="rank-title">Market leaders</h2><a id="all-ranked" href="./records/">Full list ↗</a></div>
@@ -154,6 +154,10 @@
         <p><a id="sales-handoff">View these extensions in the saved Domain Sales edition →</a> A rolling period ends on each edition’s own date.</p>
       </section>
       {{HIGHLIGHTS}}
+      <section class="wholesale">
+        <h2>When did these domain endings appear?</h2>
+        <p><a href="./tldtimeline/#left=ca&amp;right=com">Compare .ca and .com</a> using IANA registry dates. Replay the rollout of new endings or <a href="./tldtimeline/#view=retired&amp;ending=shaw">trace the retirement of .shaw</a>. These dates describe the endings themselves. Individual names can change hands many times.</p>
+      </section>
       <section class="receipt">
         <div>
           <p class="eyebrow">Documented sale</p>

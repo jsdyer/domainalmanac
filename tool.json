@@ -1,7 +1,7 @@
 {
   "id": "domainalmanac",
   "title": "Domain Market Almanac",
-  "description": "Compare reported domain sales by extension or keyword. Check retail prices, earlier figures and the impact of one high sale.",
+  "description": "Compare reported domain sales by extension or keyword. Check the effect of one big sale and trace when domain endings appeared or retired.",
   "category": "money",
   "tags": [
     "domain names",
@@ -19,7 +19,11 @@
     "Linux",
     "Toronto vs Vancouver",
     "domain keywords",
-    "hockey"
+    "hockey",
+    "TLD Timeline",
+    "IANA",
+    "domain history",
+    "retired extensions"
   ],
   "icon": "chart-candlestick",
   "url": "/domainalmanac/",
@@ -28,8 +32,8 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "NameBio reports USD sales by extension and retail keyword. The keyword lookup and earlier extension figures share a separate dated capture. Fee scenarios use Verisign and ICANN figures.",
-    "cadence": "Daily extension totals, separately reviewed keywords and fees"
+    "detail": "NameBio reports USD sales by extension and retail keyword. The keyword lookup and earlier extension figures share a separate dated capture. Fee scenarios use Verisign and ICANN figures. TLD Timeline uses dated IANA and ICANN records.",
+    "cadence": "Daily extension totals, separately reviewed keywords, fees and registry history"
   },
   "result_directory": {
     "title": "Reported domain sales by extension",

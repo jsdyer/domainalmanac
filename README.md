@@ -6,6 +6,8 @@ Which city name averaged more in domain sales? Toronto led at the start of a nam
 Try .com against .ca over the past year. Set aside one top sale in each extension to see whether the highest average changes. Choose **Compare with** to match these extensions and the same time window across two dates. Under **Retail keywords**, enter “cloud” and choose a position to test the effect of the largest sale on the average.
 
 Compare the past year for .ca, .games and .lol, then switch from sales counts to average or highest prices. Open any bar to see the corresponding period highlighted in the extension record. Read the number of reported transactions beside the dollar average. A single sale can move a small sample considerably.
+
+Choose **TLD Timeline** to compare the registry dates of .ca and .com, then follow the sales link to compare their all-time reported sales totals. Open **Retired endings** to see the 3,031 days between delegation of .shaw and IANA’s revocation report.
 <!-- /coolcode:guide -->
 
 [Open the comparison](https://coolcode.ca/domainalmanac/) · [Browse extension records](https://coolcode.ca/domainalmanac/records/)
@@ -36,6 +38,14 @@ The retail panel and the saved Domain Sales page share one lookup module and a d
 
 The full [Domain Sales edition](merged/domainsales/README.md) was imported from [the preserved source](https://github.com/jsdyer/domainsales/tree/3afac0928ffde23eae54927fc6502c2e30df9653). Its independent date, data files, keyword profiles, links and tool ID remain available under `/domainalmanac/domainsales/`. The hub routes earlier `/domainsales/` links to this location. The same `extensions`, `period`, `keyword` and `position` parameters and anchors still work. Adding `paired=1` asks the comparison to fetch the latest local Almanac edition on load. The retail panel on the main page uses no additional pageview counter.
 
+## TLD Timeline
+
+[Compare the registry dates of .ca and .com](https://coolcode.ca/domainalmanac/tldtimeline/#left=ca&right=com) or [follow the retirement of .shaw](https://coolcode.ca/domainalmanac/tldtimeline/#view=retired&ending=shaw&edition=2026-12-24). The timeline compares like events only. A WHOIS creation date, ICANN delegation, and the first registration under an ending can differ. The 2026-12-24 edition contains 1,590 IANA records. Its source date stays independent of the market refresh.
+
+The sales chart links the first two selected extensions with exact DNS labels in the latest timeline. Compound suffixes like .co.uk have no separate root entry. Each matching extension profile also links to its history. The timeline links back to the all-time sales of the selected endings present in the market capture. A missing match says nothing about the value or availability of a name.
+
+The [timeline application and datasets](merged/tldtimeline/README.md) came from [the original source](https://github.com/jsdyer/tldtimeline/tree/af96ce62fc737d5d4760d0c57d1f98e2ca2059cf). The parent Pages build owns the section at `/domainalmanac/tldtimeline/`. Old `/tldtimeline/` links redirect there with their original parameters, fragments and file paths. The page retains one `tldtimeline` counter so the dashboard can roll up visits under Domain Market Almanac and keep its section history.
+
 ## What is measured
 
 The app reads the public [NameBio TLDStats documentation](https://api.namebio.com/docs/) and takes one daily copy of the [publisher’s complete aggregate CSV](https://api.namebio.com/tldstats-download). Each extension with at least one all-time recorded transaction receives a static profile. The CSV includes compound suffixes as well as top-level domains. The publisher splits some statistics for .bot across two spellings that differ by a trailing space. The importer normalises the spelling, keeps each populated window once and rejects overlapping populated windows. Amounts and totals are in USD. All-time retail and wholesale have separate source categories. The rolling windows combine reported sales and overlap one another. Private, unreported transactions are outside the sample. A zero count is meaningful, but a price average or highest price from zero sales is undefined. Prices charged for registration or renewal and unsold asking prices are different measures.
@@ -50,7 +60,9 @@ The offline build reads the last validated `data/market.json`. An unsuccessful d
 
 ## Expand or customize
 
-For the saved edition, use the [manual import and verification procedure](merged/domainsales/README.md#expand-or-customize) from `merged/domainsales/`. Keep the old snapshot in Git before any replacement. The daily collector only updates `data/market.json`. Run the commands below at repository root to validate and publish both surfaces together. Skip the collector when changing the interface. The main sitemap includes every saved keyword profile.
+To add a timeline edition follow the [section import steps](merged/tldtimeline/README.md#expand-or-customize) from `merged/tldtimeline/`. Preserve existing files and append the reviewed date to its settings. Return to the repository root and run the test and build commands below. The parent runners include timeline model, importer, builder and browser checks. The parent build regenerates the links from both datasets and the sitemap. No new scheduled workflow is needed.
+
+For the saved edition, use the [manual import and verification procedure](merged/domainsales/README.md#expand-or-customize) from `merged/domainsales/`. Keep the old snapshot in Git before any replacement. The daily collector only updates `data/market.json`. Run the commands below at repository root to validate and publish all sections together. Skip the collector when changing the interface. The main sitemap includes every saved keyword profile.
 
 Edit `config/market.json` to set `defaults` and `period`. Add up to three published suffixes per group in `examples`. Set the positive integer `leaderRows` for the number of leaders, `averageMinimum` for their minimum sample when sorting by average price, and `directoryPageSize` for each batch of search results. In `web/registrar-fees/settings.mjs`, add a whole-number volume from 1 to 100,000,000. Visitors can also enter a custom volume, compare .com with .net at the same volume and save the fee breakdown locally. For interface changes use the saved edition, skip the collector command, run the checks and build below, then run `python tests/browser_smoke.py` before publishing to main.
 

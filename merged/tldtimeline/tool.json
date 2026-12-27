@@ -1,0 +1,27 @@
+{
+  "id": "tldtimeline",
+  "title": "TLD Timeline",
+  "description": "Compare .ca and .com, replay the rollout of new domain endings and see which ones retired, from .shaw to .intel.",
+  "category": "media",
+  "tags": [
+    "Domain history",
+    "TLDs",
+    "DNS",
+    "ICANN",
+    "IANA",
+    "domain extensions",
+    "ccTLD",
+    "new gTLD",
+    ".ca",
+    "early Internet"
+  ],
+  "icon": "network",
+  "url": "/domainalmanac/tldtimeline/",
+  "source": "https://github.com/jsdyer/domainalmanac/tree/main/merged/tldtimeline",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "reference",
+    "detail": "IANA root records, selected WHOIS creation dates and change reports alongside ICANN delegation dates for the 2012 expansion round."
+  }
+}

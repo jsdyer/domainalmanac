@@ -5,6 +5,7 @@ import io
 import json
 import re
 import sys
+import subprocess
 import tempfile
 import unittest
 from xml.etree import ElementTree as ET
@@ -77,6 +78,11 @@ class MarketTests(unittest.TestCase):
             [periods[p]["sale_count"] for p in ("all", "1y", "all_retail", "5y")], [78, 47, 47, 78]
         )
 
+    def test_timeline_builder_and_importer(self):
+        # Both builders use local modules named build and search_metadata.
+        subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"],
+                       cwd=ROOT / "merged/tldtimeline", check=True)
+
     def test_all_routes_have_one_canonical_and_capture_backs_the_default(self):
         build(ROOT)
         site = ROOT / "dist"
@@ -88,7 +94,28 @@ class MarketTests(unittest.TestCase):
         self.assertIn(sales + "records/linux/", profiles)
         self.assertEqual({url for url in urls if url.startswith(sales)}, profiles | {sales})
         self.assertEqual(len(urls), len(set(urls)))
-        self.assertEqual(len(urls), len(data["records"]) + 3 + len(profiles))
+        self.assertEqual(len(urls), len(data["records"]) + 4 + len(profiles))
+        timeline = "https://coolcode.ca/domainalmanac/tldtimeline/"
+        self.assertIn(timeline, urls)
+        history = site / "tldtimeline"
+        doc = (history / "index.html").read_text()
+        self.assertIn('data-tool-id="tldtimeline"', doc)
+        self.assertEqual(doc.count('/assets/tool-metrics.js'), 1)
+        self.assertIn("https://github.com/jsdyer/domainalmanac/tree/main/merged/tldtimeline", doc)
+        self.assertIn("https://coolcode.ca/report/?tool=tldtimeline", doc)
+        self.assertIn('href="../../tldtimeline/#left=ca&amp;right=com"', (site / "records/tld-ca/index.html").read_text())
+        graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', doc)[1])['@graph']
+        self.assertEqual(graph[0]["url"], timeline)
+        dates = json.loads((history / "data/settings.json").read_text())["editions"]
+        self.assertEqual([entry["distribution"]["contentUrl"] for entry in graph[1:]],
+                         [timeline + "data/" + date + ".json" for date in dates])
+        for source in (ROOT / "merged/tldtimeline/web/data").glob("*.json"):
+            self.assertEqual(source.read_bytes(), (history / "data" / source.name).read_bytes())
+        shared = re.search(r'data-ext="([^"]+)"', (site / "index.html").read_text())[1].split()
+        self.assertIn("ca", shared)
+        self.assertIn("com", shared)
+        self.assertNotIn("co.uk", shared)
+        self.assertNotIn("eth", shared)
         child = (archive / "index.html").read_text()
         self.assertIn('data-tool-id="domainsales"', child)
         self.assertEqual(child.count('/assets/tool-metrics.js'), 1)
@@ -102,7 +129,9 @@ class MarketTests(unittest.TestCase):
             path = site / url.split("/domainalmanac/", 1)[1] / "index.html"
             html = path.read_text()
             icon = re.search(r'rel="icon" href="([^?"]+)', html)
-            if url.startswith(sales):
+            if url == timeline:
+                self.assertEqual((path.parent / icon[1]).resolve(), history / "favicon.svg")
+            elif url.startswith(sales):
                 self.assertEqual(html.count('/assets/tool-metrics.js'), 1)
                 self.assertIn('data-tool-id="domainsales"', html)
                 if icon[1].startswith('/'):

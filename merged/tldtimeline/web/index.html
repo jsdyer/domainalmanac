@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-CA" data-theme="cobalt">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="description" content="{{DESCRIPTION}}">
+ <meta name="referrer" content="no-referrer">
+ <title>Compare top-level domain dates and explore new Internet extensions · CoolCode</title>
+ <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="./style.css">
+ <script type="module" src="./app.mjs"></script>
+ {{VISIT_COUNTER}}
+</head>
+<body data-tool-id="{{TOOL_ID}}">
+<a class="skip" href="#main">Skip to content</a>
+<header><a href="https://coolcode.ca/">← CoolCode</a><strong>{{TITLE}}</strong><a href="{{SOURCE_URL}}">Source →</a></header>
+<main id="main">
+ <div class="intro">
+  <div>
+   <div class="kicker"><a href="../">Domain Market Almanac</a> <span> / </span> The root zone</div>
+   <h1>When did that<br> <em>dot</em> arrive?</h1>
+   <p>A top-level domain is the last part of an address, like <b>.ca</b> in coolcode.ca. Compare two endings, then replay the biggest expansion of the Internet’s naming system.</p>
+  </div>
+  <div class="orbit" aria-hidden="true">
+   <svg viewBox="0 0 300 210" fill="none" stroke="currentColor">
+    <g transform="rotate(-16 150 105)" stroke-width="1.8">
+     <circle cx="150" cy="105" r="90" fill="#ddd7ff"/>
+     <ellipse cx="150" cy="105" rx="65" ry="90"/>
+     <ellipse cx="150" cy="105" rx="25" ry="90"/>
+     <ellipse cx="150" cy="105" rx="90" ry="26"/>
+     <path d="M69 66Q150 20 231 66M69 144Q150 190 231 144M60 105H240M150 15V195"/>
+     <path d="M60 91C-34 113 39 140 150 141S337 113 240 91" stroke-width="5"/>
+     <circle cx="40" cy="123" r="11" fill="#ff9e67"/>
+     <circle cx="246" cy="131" r="14" fill="#73ead3"/>
+    </g>
+   </svg>
+  </div>
+ </div>
+ {{COMMITMENTS}}
+ <div class="old-web-links" role="navigation" aria-label="Internet history" style="display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:.6rem 0 .85rem;font-size:.9rem;font-weight:700;line-height:1.5">
+   <a href="https://coolcode.ca/topics/what-happened-to-old-websites/">Old Web Explorer</a>
+   <a href="https://coolcode.ca/topics/what-happened-to-old-websites/#evening=1995">Spend an evening in 1995 <span aria-hidden="true">→</span></a>
+ </div>
+ <nav class="tabs" aria-label="On this page"><a href="#compare">Compare</a><a href="#wave">Replay the rollout</a><a href="#retiredView">Retired endings</a><a href="#directory">Find a domain</a><a href="#notes">Method</a></nav>
+ <noscript>Turn on JavaScript to compare dates and filter the directory.</noscript>
+ <p id="error" role="alert"></p>
+ <div id="loaded" hidden>
+  <div id="compare" class="instrument">
+   <div class="sectionTitle"><div><div class="index">01 / Two endings</div><h2>Which came first?</h2></div><button id="copy" class="light">Copy comparison link</button></div>
+   <p id="hint">Enter an ending or a website address. The browser reads only the last part.</p>
+   <div class="pair">
+    <form id="pickA"><label for="inputA">Ending A</label><div class="entry"><input type="text" list="names" id="inputA" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="2048"><button>Compare</button></div></form>
+    <form id="pickB"><label for="inputB">Ending B</label><div class="entry"><input type="text" list="names" id="inputB" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="2048"><button>Compare</button></div></form>
+   </div>
+   <datalist id="names"></datalist>
+   <p id="notice" role="status"></p>
+   <div class="pair results"><article id="cardA"></article><article id="cardB"></article></div>
+   <div id="difference" aria-live="polite"></div>
+   <a id="sales" data-market="" hidden></a>
+   <div id="examples" class="chips" role="group" aria-label="Example comparisons"></div>
+  </div>
+  <section id="history">
+   <div class="sectionTitle"><h2>What do these dates mean?</h2><button id="switch">Swap A and B</button></div>
+   <p>A WHOIS creation date belongs to the registry record. Delegation puts the ending into the DNS root. A report can precede that step, and registering a name under the ending is a separate event.</p>
+   <div class="pair"><article id="historyA"></article><article id="historyB"></article></div>
+  </section>
+  <section id="wave" class="instrument">
+   <div class="sectionTitle"><div><div class="index">02 / Time travel</div><h2>Replay the rollout</h2></div><a class="source" id="icann">ICANN list →</a></div>
+   <div class="chips" id="period" role="group" aria-label="Timeline source">
+    <button id="early">Early WHOIS dates</button><button id="expansion">ICANN expansion</button>
+   </div>
+   <p id="scope"></p>
+   <div id="monthPanel">
+    <div><span>Selected period</span><strong id="selectedMonth"></strong></div>
+    <div><span id="eventKind">Delegated</span><strong id="volume"></strong></div>
+    <div><span>Running total</span><strong id="running"></strong></div>
+    <div><span id="supplement">Now retired</span><strong id="retired"></strong></div>
+   </div>
+   <div class="track">
+    <div class="row"><b id="ceiling"></b><span id="oneBar">Each bar is one month</span></div>
+    <div id="bars" aria-hidden="true"></div>
+    <label class="slider" for="month">Select a period</label>
+    <input type="range" id="month" min="0" value="0">
+    <div class="row"><span id="first"></span><span>Zero baseline</span><span id="last"></span></div>
+   </div>
+   <div id="playBar" class="chips">
+    <button id="play">Play</button><button id="prev" aria-label="Previous period">←</button><button id="next" aria-label="Next period">→</button>
+    <button id="peak">Busiest month</button><button id="start">First month</button><a id="permalink">Month link</a>
+   </div>
+   <p id="monthNote"></p>
+   <div id="cloud" class="chips"></div>
+  </section>
+  <section id="retiredView" aria-labelledby="retiredTitle">
+   <div class="sectionTitle">
+    <div><div class="index">03 / The 2012 application round</div><h2 id="retiredTitle">Which endings retired?</h2></div>
+    <a id="yearLink">Link to this ending</a>
+   </div>
+   <p id="yearScope"></p>
+   <div class="chips" id="spotlights" role="group" aria-label="Featured domain histories"></div>
+   <div id="yearBook">
+    <article id="file">
+     <div class="row"><h3 id="classYear"></h3><strong id="classShare"></strong></div>
+     <div id="roster" role="group" aria-label="Choose a status"></div>
+     <label>Pick an ending<select id="member"></select></label>
+     <div id="reportCard" aria-live="polite"></div>
+     <div id="yearActions">
+      <button id="inspect">Open directory ↓</button><button id="place">Compare in A ↑</button>
+     </div>
+    </article>
+    <div id="yearChart">
+     <div class="row" id="key"><span>Delegated</span><span>Retired / all</span></div>
+     <div id="cohorts" role="group" aria-label="Pick a delegation year"></div>
+     <div id="legend"><span>Retired</span><span>Active</span></div>
+    </div>
+   </div>
+   <p class="small" id="yearNote">Each bar represents 100% of one year’s delegations. Later groups have had less time to retire. The day count ends at IANA’s revocation report. It tells us neither how long a website operated nor why the ending retired.</p>
+   <div id="gaps" class="chips" hidden>
+    <strong id="gapScope"></strong>
+    <div id="extremes" class="chips" role="group" aria-labelledby="gapScope"></div>
+   </div>
+  </section>
+  <section id="directory">
+   <div class="sectionTitle"><div><div class="index">04 / IANA directory</div><h2>Find an ending</h2></div><button id="download">Export matches · CSV</button></div>
+   <p>Search by name, script or DNS spelling. Pick A or B to send an entry to the comparison above.</p>
+   <div id="filters">
+    <label>Search<input id="q" type="search" spellcheck="false" placeholder="Try .ca, Arabic or .游戏" maxlength="2048"></label>
+    <label>Group<select id="kind"><option value="">All groups</option><option value="round">2012 round</option><option value="idn">Internationalized</option></select></label>
+    <label>Delegated<select id="directoryYear"></select></label>
+    <label>Status<select id="status"><option value="">All statuses</option><option>Active</option><option>Retired</option></select></label>
+    <label>Sort<select id="sort"><option value="name">A–Z · DNS</option><option value="early">Created ↑</option><option value="recent">Created ↓</option><option value="old">Delegated ↑</option><option value="new">Delegated ↓</option></select></label>
+   </div>
+   <div class="row"><div id="total" role="status"></div><button id="reset">Clear filters</button></div>
+   <p class="small" id="sortNote"></p>
+   <div class="resultList" id="results"></div>
+   <div class="row"><button id="back">← Previous</button><b id="page"></b><button id="more">Next →</button></div>
+  </section>
+  <section id="notes">
+   <div class="sectionTitle"><h2>About the records</h2><label>Edition<select id="edition"></select></label></div>
+   <p id="coverage"></p>
+   <p id="whoisNote"></p>
+   <p>The early timeline groups active names by WHOIS creation year through 2012. It omits names that have disappeared. The expansion chart counts delegations in the <a id="delegations">ICANN 2012 application round</a> by month. The running total includes later retirements. “Now retired” means endings in that month marked retired in the selected edition. Earlier dates use <a href="https://www.iana.org/whois">IANA WHOIS</a> record creation when available. A January 1 date may be a conventional registry date.</p>
+   <p>The <a id="reports">IANA reports index</a> dates announcements separately. This selection covers modern reports with a single domain in the URL and a matching label in the title. Multiple reports may concern one name. The index can contain reports on later delegations outside ICANN’s table.</p>
+   <p>The <a id="database">IANA Root Zone Database</a> supplies the status and script. The <a id="root">root file</a> confirms active entries. Internationalized names have a Unicode display label and a DNS form starting with xn--. Active status alone tells you nothing about registration availability.</p>
+   <p>Searches and address parsing run on your device. Links share public endings, the selected view, period and edition. The tool never visits the sites you enter. <a id="raw" download>Download this edition · JSON</a></p>
+  </section>
+ </div>
+ <!-- common-use-links -->
+ <div class="other-tools"><strong>Keep exploring</strong><a href="https://coolcode.ca/domain-biography/">Check a website’s history →</a><a href="../">Explore domain sales →</a><a href="https://coolcode.ca/webhistory/browserwars/">Compare old browsers →</a></div>
+</main>
+<footer><a href="https://coolcode.ca/">CoolCode</a>{{ISSUE_LINK}}</footer>
+</body>
+</html>

@@ -28,6 +28,8 @@ async function start() {
   );
   let current, metric;
   const {presets,records}=edition;
+  const timeline=$('timeline-link');
+  const shared=new Set(timeline.dataset.ext.split(' '));
   const exampleRows=examples(presets,records);
   exampleRows.forEach((group,i)=>{
     const b=cell('button',i===0?'Default':group.join('  '));
@@ -71,6 +73,12 @@ async function start() {
     $('copy').textContent='Copy link';
     $('directory-pick').href=directoryURL(extensions,current.period,metric,0);
     $('export').hidden=!extensions.length;
+    const [left,right]=extensions.map(ext=>ext.slice(1)).filter(key=>shared.has(key));
+    timeline.hidden=!right;
+    if(right){
+      timeline.href='./tldtimeline/#'+new URLSearchParams({left,right});
+      timeline.textContent='Registry history of .'+left+' and .'+right+' →';
+    }
     for (const [i,button] of [...$('examples').children].entries()){
       button.setAttribute('aria-pressed',String(extensions.join(',')===exampleRows[i].join(',')));
     }

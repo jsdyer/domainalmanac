@@ -1,0 +1,17 @@
+{
+  "editions":["2026-12-24"],
+  "month":"2014-04",
+  "pageSize":15,
+  "spotlights":["shaw","rogers","fido","intel"],
+  "milestones":[
+    {"keys":["arpa","gov","edu","com","mil","org"],"when":"Oct 1984","event":"Proposal","text":"RFC 920 sketched out this ending. It described .arpa as temporary.","source":"https://www.rfc-editor.org/rfc/rfc920.html"},
+    {"keys":["com"],"when":"Mar 15, 1985","event":"First registration","text":"Symbolics.com became the first second-level name under .com.","source":"https://www.icann.org/en/blogs/details/celebrating-the-rise-of-the-modern-internet-the-first-dot-com-domain-name-turns-30-16-3-2015-en"},
+    {"keys":["ca"],"when":"May 1987","event":"Delegation approved","text":"IANA’s history places the approval of Canada’s country code in May. The day shown in WHOIS is the record creation date.","source":"https://www.iana.org/reports/2000/ca-report-01dec00.html"},
+    {"keys":["ca"],"when":"Jan 12, 1988","event":"First registration","text":"CIRA identifies upei.ca, for the University of Prince Edward Island, as the first name registered under .ca.","source":"https://www.cira.ca/en/resources/news/domains/3-million-reasons-celebrate-ca-reaches-major-milestone/"},
+    {"keys":["ca"],"when":"Dec 1, 2000","event":"Registry transfer report","text":"IANA reviewed the request to move administration of .ca from UBC to CIRA.","source":"https://www.iana.org/reports/2000/ca-report-01dec00.html"},
+    {"keys":["com","net","edu","org","int","mil","gov"],"when":"Mar 1994","event":"DNS policy","text":"RFC 1591 described the intended uses of seven generic domains and the role of country codes.","source":"https://www.rfc-editor.org/rfc/rfc1591.html"},
+    {"keys":["biz","aero","info","museum","name","pro","coop"],"when":"Nov 16, 2000","event":"Selection","text":"ICANN chose seven proposals to enter agreement negotiations. Public registrations would come later.","source":"https://www.icann.org/en/announcements/details/icann-announces-selections-for-new-top-level-domains-16-11-2000-en"},
+    {"keys":["museum"],"when":"Oct 18, 2001","event":"Agreement announced","text":"ICANN announced the first sponsored TLD agreement and expected the name to go live in November.","source":"https://www.icann.org/en/announcements/details/icann-completes-first-sponsored-tld-agreement-museum-to-go-live-in-november-18-10-2001-en"},
+    {"keys":["museum"],"when":"Oct 30, 2001","event":"Establishment report","text":"IANA issued its report on setting up .museum for the museum community.","source":"https://www.iana.org/reports/2001/museum-report-30oct01.html"}
+  ]
+}
