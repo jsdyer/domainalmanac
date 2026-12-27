@@ -17,6 +17,10 @@ class SavedWordTests(unittest.TestCase):
         self.assertIn('Home vs Cloud', panel['WORD_OPTIONS'])
         self.assertIn('cloud', json.loads(panel['WORD_DATA'])['groups'])
         self.assertIn('$8,551.39', panel['WORD_BARS'])
+        self.assertEqual('Toronto leads at the start', panel['WORD_TITLE'])
+        self.assertEqual('Vancouver leads at the end', panel['ALT_TITLE'])
+        self.assertIn('$1,542.75', panel['ALT_PRICES'])
+        self.assertIn('4 sales', panel['ALT_PRICES'])
         for invalid in [['Toronto','TORONTO'],['<a>','Home'],[]]:
             with self.assertRaises(ValueError):
                 word_panel(base, index, [invalid])

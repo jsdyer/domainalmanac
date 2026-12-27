@@ -1,7 +1,7 @@
 # Domain Market Almanac
 
 <!-- coolcode:guide -->
-Compare retail sales of names starting with Toronto and Vancouver. In the December 6, 2026 NameBio capture, the counts are nearly tied at 23 and 22. Remove the highest sale in each row to see what one US$140,000 sale does to the Toronto average. These words describe the names, not the buyers’ locations.
+Which city name averaged more in domain sales? Toronto led at the start of a name in the December 6, 2026 NameBio sample. Choose **Show endings** to see Vancouver take the lead on just four sales. Remove each word’s top sale or try two words of your own. The city names describe the domains. Buyers could live anywhere.
 
 Try .com against .ca over the past year. Set aside one top sale in each extension to see whether the highest average changes. Choose **Compare with** to match these extensions and the same time window across two dates. Under **Retail keywords**, enter “cloud” and choose a position to test the effect of the largest sale on the average.
 
@@ -17,6 +17,8 @@ Search the [directory](https://coolcode.ca/domainalmanac/records/) by suffix, se
 ## Comparing words in domain names
 
 [Start with Toronto and Vancouver](https://coolcode.ca/domainalmanac/?first=Toronto&second=Vancouver&place=start#word-prices). The first chart uses reported retail sales of US$100 or more across extensions from the separately dated keyword snapshot. The ellipsis marks other text in the domain before its extension. The two groups can overlap. A missing group means the saved file has no such record. A dash after removing the only sale leaves no average. Both bars scale from zero to the larger displayed mean. The calculation uses the sum divided by the count. Removing the highest subtracts one maximum and one sale, even in a tie.
+
+**Show endings** moves the final-word figures into the main chart. **Show starts** brings the initial words back. The smaller comparison always shows the other position, or starts if the chart is set to whole names or the middle. Both update when you change the pair or remove each word’s top sale. Each position has its own sample. A heading names the larger average only when both groups have prices and their averages differ at cent precision.
 
 Edit `wordPairs` in `config/market.json` to offer more choices, for example `["Cloud","Home"]`. Use two distinct alphanumeric keywords from the saved edition. Both opening words must have a start record. Rebuild as below and check the opening bars, links and updated values before publishing. The initial rows and all preset figures are embedded in the HTML. For other words the browser fetches only the matching first-character files. Typing or submitting a word pair does not add it to the URL. Following a chart or detail link puts those words in the address.
 

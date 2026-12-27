@@ -1,4 +1,4 @@
-import {withoutHighest} from './model.mjs';
+import {dollars,withoutHighest} from './model.mjs';
 
 export function wordRows(words, records, place, trim) {
   const labels = {start:['','…'],end:['…',''],exact:['',''],middle:['…','…']};
@@ -15,4 +15,13 @@ export function wordRows(words, records, place, trim) {
   });
   const max = Math.max(...rows.map(row => row.value || 0));
   return rows.map(row => ({...row,width:row.value ? row.value / max * 100 : 0}));
+}
+
+// Compare the displayed averages, including ties at cent precision.
+export function wordTitle(rows, place) {
+  const location = {start:'at the start',end:'at the end',exact:'as the whole name',middle:'in the middle'}[place];
+  if (rows.some(row => row.value == null)) return 'Words ' + location;
+  const [a,b] = rows.map(row => row.value);
+  if (dollars(a) === dollars(b)) return 'Same average ' + location;
+  return rows[a > b ? 0 : 1].word + ' leads ' + location;
 }

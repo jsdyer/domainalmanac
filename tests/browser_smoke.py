@@ -131,6 +131,10 @@ def main():
                 off = browser.new_context(java_script_enabled=False, viewport={"width": 360, "height": 780})
                 static = off.new_page()
                 static.goto(url)
+                assert 'Toronto leads' in static.locator('#word-title').text_content()
+                assert 'Vancouver leads' in static.locator('#alt-title').text_content()
+                assert '$1,542.75' in static.locator('#alt-prices').text_content()
+                assert not static.locator('#reverse-position').is_visible()
                 assert static.locator("#results tr").count() == 3
                 assert static.locator("#results tr td:nth-child(5)").count() == 3
                 assert static.evaluate("document.documentElement.scrollWidth <= innerWidth")

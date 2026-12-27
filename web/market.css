@@ -224,7 +224,21 @@ h1{word-spacing:.045em}
 .word-row i{border-radius:.2rem;background:#eaf1f6;height:.68rem}
 .word-row i:before{display:block;content:'';background:#00776b;border-radius:inherit;height:100%;width:var(--part)}
 .word-row:nth-child(2) i:before{background:#425fac}
-#word-tools{align-self:center;min-width:0}
+.word-explore{min-width:0}
+#alternative{border-radius:.72rem;background:#edf3fa;padding:.62rem .8rem}
+.alt-heading{display:flex;gap:.5rem;align-items:center;justify-content:space-between}
+#alt-title{font-size:clamp(1.08rem,1.68vw,1.36rem);text-wrap:balance}
+#reverse-position{flex:none;min-height:2.75rem;background:var(--teal);color:white;font-weight:bold;border:0;border-radius:.5rem;padding:.4rem .8rem;font-size:.91rem}
+#reverse-position:hover{background:#00483f}
+#alt-prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.62rem;margin-top:.5rem}
+#alt-prices>div{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:0 .42rem}
+#alt-prices span{grid-column:1/-1;font-size:.9rem;font-weight:700;color:#00685e}
+#alt-prices div+div span{color:#39549c}
+#alt-prices small{color:#425575;font-size:.82rem}
+#word-tools{margin-top:.68rem}
+@media(max-width:1040px){
+  #alt-prices>div{grid-template-columns:1fr}
+}
 .word-select,.word-links,#word-form,.trim{display:flex;align-items:center;gap:.5rem}
 #word-tools :is(input:not([type=checkbox]),select),#word-form button{font-size:1rem;background:white;color:var(--ink);border:1px solid #9fafc4;border-radius:.48rem;min-height:2.75rem;padding:.38rem;min-width:0}
 #word-tools select{flex:1.6;cursor:pointer}
@@ -240,7 +254,11 @@ h1{word-spacing:.045em}
 header.mast nav{width:100%}
 .bench{border:1px solid var(--line);border-radius:1rem}
 @media(max-width:810px){
-  .word-body{grid-template-columns:1fr;padding:.85rem;gap:.6rem}
+  .word-body{grid-template-columns:minmax(0,1fr);padding:.85rem;gap:.6rem}
+  #alternative{padding:.5rem .65rem}
+  #reverse-position{padding:.35rem .62rem;font-size:.84rem}
+  #alt-prices{line-height:1.33;margin-top:.35rem}
+  #alt-prices>div{grid-template-columns:1fr}
   #word-prices .intro{gap:.5rem;padding:.55rem .85rem}
   #word-prices .intro>a{font-size:.8rem;width:7.25rem;flex-shrink:0;text-align:center}
   .word-row{font-size:1.06rem;margin-top:.45rem}
