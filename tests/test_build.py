@@ -78,6 +78,16 @@ class MarketTests(unittest.TestCase):
             [periods[p]["sale_count"] for p in ("all", "1y", "all_retail", "5y")], [78, 47, 47, 78]
         )
 
+        # Replaying a corrected single-row export must preserve every period.
+        unified = io.StringIO()
+        writer = csv.DictWriter(unified, columns)
+        writer.writeheader()
+        writer.writerow({**source, "extension": ".bot", "all_sale_count": 78, "1y_sale_count": 47,
+                         "all_retail_sale_count": 47, "5y_sale_count": 78})
+        fixed = namebio.parse(unified.getvalue().encode(), date.today())
+        self.assertEqual(fixed["source_rows"], 1)
+        self.assertEqual(fixed["records"], edition["records"])
+
     def test_timeline_builder_and_importer(self):
         # Both builders use local modules named build and search_metadata.
         subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"],

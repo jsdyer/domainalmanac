@@ -78,7 +78,7 @@ def parse(content, checked):
         if slug not in groups:
             groups[slug] = {"extension": extension, "slug": slug, "periods": periods}
             continue
-        # The official CSV splits .bot between ".bot" and ".bot " with
+        # Older CSVs split .bot between ".bot" and ".bot " with
         # complementary populated windows. Keep each published window once.
         existing = groups[slug]["periods"]
         for key, stats in periods.items():
